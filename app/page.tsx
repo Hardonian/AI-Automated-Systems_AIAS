@@ -1,49 +1,21 @@
-import dynamic from "next/dynamic";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 
-import { ContentDrivenHero } from "@/components/content/ContentDrivenHero";
-import { LiveLabStatus } from "@/components/home/live-lab-status";
-import { LiveProductsShowcase } from "@/components/home/live-products-showcase";
-import { ThreeProngedSection } from "@/components/home/three-pronged-section";
-import { HowWeWorkSection } from "@/components/content/how-we-work-section";
-import { ProofSection } from "@/components/home/proof-section";
-import { ConversionCTA } from "@/components/home/conversion-cta";
+import { InstantRoiSizer } from "@/components/home/instant-roi-sizer";
 import {
-  FAQSchema,
+  OrganizationSchema,
   ServiceListSchema,
   WebSiteSchema,
-  OrganizationSchema,
 } from "@/components/seo/structured-data";
-import FadeIn from "@/components/motion/fade-in";
-
 import { generateMetadata as generateSEOMetadata } from "@/lib/seo/metadata";
+import {
+  getPrimaryCtaHref,
+  homeExperience,
+  siteContent,
+} from "@/src/content/site";
 
-import { getPrimaryCtaHref, siteContent, SiteConfig } from "@/src/content/site";
-
-const InstantRoiSizer = dynamic(() =>
-  import("@/components/home/instant-roi-sizer").then(
-    (module) => module.InstantRoiSizer,
-  ),
-);
-
-const SystemTopologyVisualizer = dynamic(() =>
-  import("@/components/visual/SystemTopologyVisualizer").then(
-    (module) => module.SystemTopologyVisualizer,
-  ),
-);
-
-const Testimonials = dynamic(() =>
-  import("@/components/home/testimonials").then(
-    (module) => module.Testimonials,
-  ),
-);
-
-const LeadCaptureForm = dynamic(() =>
-  import("@/components/home/lead-capture-form").then(
-    (module) => module.LeadCaptureForm,
-  ),
-);
+import styles from "./home.module.css";
 
 export const metadata = {
   ...generateSEOMetadata({
@@ -54,30 +26,7 @@ export const metadata = {
   }),
 };
 
-const mapHeroContent = (config: SiteConfig) => ({
-  title: config.brand.tagline,
-  subtitle: config.positioning.subheading,
-  description: config.brand.description,
-  backgroundVariant: "gradient" as const,
-  primaryCta: {
-    visible: true,
-    label: config.positioning.primaryCTA.label,
-    href: getPrimaryCtaHref(),
-  },
-  secondaryCta: {
-    visible: true,
-    label: config.positioning.secondaryCTA.label,
-    href: config.positioning.secondaryCTA.href,
-  },
-  badgeText: config.positioning.badgeText,
-  impactCardsLabel: config.positioning.impactCardsLabel,
-  socialProof: config.positioning.socialProof,
-  trustBadges: config.positioning.trustBadges,
-});
-
 export default function HomePage() {
-  const heroContent = mapHeroContent(siteContent);
-
   return (
     <>
       <WebSiteSchema hasSiteSearch={true} />
@@ -89,190 +38,148 @@ export default function HomePage() {
           serviceType: "AI automation consulting",
         }))}
       />
-      <FAQSchema faqs={siteContent.faq.slice(0, 5)} />
-      <ContentDrivenHero content={heroContent} />
-
-      <LiveLabStatus />
-
-      <ThreeProngedSection />
-
-      <InstantRoiSizer />
-
-      {/* Live Mission Control Architecture Bus Section */}
-      <section
-        className="cv-section border-b-2 border-border bg-surface-muted py-20 relative overflow-hidden"
-        id="control-plane-topology"
-      >
-        <div className="container relative z-10 mx-auto max-w-6xl px-4">
-          <FadeIn>
-            <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 border-2 border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-primary mb-3">
-                <span>Mission Control // Architecture Bus</span>
+      <div className={styles.home}>
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <div className={styles.heroInner}>
+            <div className={styles.heroCopy}>
+              <p className={styles.eyebrow}>
+                <span aria-hidden="true" />
+                {homeExperience.eyebrow}
+              </p>
+              <h1 id="hero-title">{siteContent.brand.tagline}</h1>
+              <p className={styles.heroIntro}>{homeExperience.intro}</p>
+              <div className={styles.heroActions} data-testid="hero-cta-group">
+                <Link
+                  className={styles.primaryButton}
+                  href={getPrimaryCtaHref()}
+                >
+                  {siteContent.positioning.primaryCTA.label}
+                  <ArrowUpRight aria-hidden="true" size={18} />
+                </Link>
+                <Link
+                  className={styles.textLink}
+                  href={siteContent.positioning.secondaryCTA.href}
+                >
+                  {siteContent.positioning.secondaryCTA.label}
+                  <ArrowRight aria-hidden="true" size={17} />
+                </Link>
               </div>
-              <h2 className="text-3xl font-black uppercase tracking-tighter sm:text-5xl text-foreground">
-                DETERMINISTIC CONTROL-PLANE TOPOLOGY
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl font-mono text-sm sm:text-base text-muted-foreground">
-                Trace live requests through strict Zod contracts, constrained
-                model execution, and deterministic policy guardrails with zero
-                unhandled edge states.
-              </p>
             </div>
-          </FadeIn>
-          <SystemTopologyVisualizer />
-        </div>
-      </section>
-
-      {/* Problem Statement — Why AI Projects Fail */}
-      <section className="cv-section border-b-2 border-border bg-background py-24 relative overflow-hidden">
-        {/* Subtle grid accent */}
-        <div className="absolute inset-0 z-0 grid-bg" />
-        <div className="container relative z-10 mx-auto max-w-5xl px-4">
-          <FadeIn>
-            <div className="text-center">
-              <h2 className="text-3xl font-black uppercase tracking-tighter sm:text-5xl">
-                MOST AI PROJECTS FAIL BEFORE THEY SHIP
-              </h2>
-              <p className="mx-auto mt-6 max-w-2xl font-mono text-lg text-muted-foreground">
-                NOT BECAUSE THE MODEL IS WRONG — BECAUSE NOBODY OWNS THE
-                WORKFLOW AROUND IT.
-              </p>
-            </div>
-          </FadeIn>
-
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3 items-center">
-            <div className="lg:col-span-1 hidden lg:block relative w-full aspect-square border-2 border-border bg-card p-2 shadow-lg mix-blend-multiply opacity-90">
-              <div className="absolute inset-0 bg-primary/5 z-0" />
-              <Image
-                src="/images/workflow_schema.avif"
-                alt="Workflow bottleneck schema"
-                fill
-                sizes="(min-width: 1024px) 320px, 100vw"
-                className="object-cover img-crisp mix-blend-multiply"
-              />
-            </div>
-            <div className="lg:col-span-2 grid gap-6 sm:grid-cols-2">
-              {[
-                {
-                  problem: "NO DECISION BOUNDARIES",
-                  detail:
-                    "Teams bolt AI onto existing processes without defining what the model should and shouldn't touch.",
-                  number: "01",
-                },
-                {
-                  problem: "REACTIVE GOVERNANCE",
-                  detail:
-                    "Audit trails, escalation paths, and approval flows get designed reactively instead of up front.",
-                  number: "02",
-                },
-                {
-                  problem: "PROD REALITY CHECK",
-                  detail:
-                    "The demo works, but nobody built the error handling, retry logic, or handoff procedures for operations.",
-                  number: "03",
-                },
-                {
-                  problem: "TECH DEBT INJECTION",
-                  detail:
-                    "Automated processes break silently because data contracts and telemetry weren't established.",
-                  number: "04",
-                },
-              ].map((item) => (
-                <FadeIn key={item.number}>
-                  <div className="group relative border-2 border-border bg-card p-6 h-full transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[4px_4px_0px_0px_hsl(var(--primary))] text-left">
-                    <span className="block font-mono text-3xl font-black text-border transition-colors group-hover:text-primary">
-                      {item.number}
-                    </span>
-                    <h3 className="mt-4 font-mono text-base font-bold text-foreground">
-                      {item.problem}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {item.detail}
-                    </p>
-                  </div>
-                </FadeIn>
-              ))}
+            <div
+              className={styles.heroArt}
+              aria-label="A workflow from idea to human oversight"
+            >
+              <div className={styles.artHeader}>
+                <span>AIAS / FIELD NOTES</span>
+                <span>01 — 04</span>
+              </div>
+              <div className={styles.orbit} aria-hidden="true">
+                <div className={styles.orbitInner}>
+                  <span>AI</span>
+                  <small>+ HUMAN</small>
+                </div>
+              </div>
+              <div className={styles.artCaption}>
+                <span>{homeExperience.diagramLabel}</span>
+                <ArrowDownRight aria-hidden="true" size={24} />
+              </div>
+              <ol className={styles.artSteps}>
+                {homeExperience.diagramSteps.map((step, index) => (
+                  <li key={step}>
+                    <span>0{index + 1}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
+          <div className={styles.heroFoot}>
+            <span>Built for people. Designed for what’s next.</span>
+            <a href="#start">
+              Explore AIAS <ArrowDownRight aria-hidden="true" size={15} />
+            </a>
+          </div>
+        </section>
 
-          <FadeIn>
-            <div className="mt-16 text-center">
-              <p className="font-mono text-base font-bold uppercase tracking-widest text-foreground">
-                We fix the workflow, not just the model.{" "}
-                <Link
-                  className="text-primary underline decoration-2 underline-offset-4 transition-colors hover:text-foreground"
-                  href="/how-it-works"
-                >
-                  [ SEE_HOW ]
-                </Link>
-              </p>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Services — Quick scan */}
-      <section className="cv-section border-b-2 border-border bg-surface-muted py-24">
-        <div className="container mx-auto max-w-6xl px-4">
-          <FadeIn>
-            <div className="text-center">
-              <h2 className="text-3xl font-black uppercase tracking-tighter sm:text-5xl">
-                SYSTEMS ARCHITECTURE & DELIVERY
-              </h2>
-              <p className="mx-auto mt-6 max-w-2xl font-mono text-muted-foreground uppercase tracking-wider">
-                EACH ENGAGEMENT INCLUDES CLEAR DELIVERABLES, DOCUMENTED HANDOFF,
-                AND GOVERNANCE GUARDRAILS.
-              </p>
-            </div>
-          </FadeIn>
-
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {siteContent.services.map((service, index) => (
-              <FadeIn key={service.title}>
-                <div className="group flex h-full flex-col border-2 border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-foreground hover:shadow-[4px_4px_0px_0px_hsl(var(--foreground))]">
-                  <div className="mb-6 flex h-12 w-12 items-center justify-center border-2 border-border bg-black text-primary transition-colors group-hover:border-primary">
-                    <span className="font-mono text-sm font-bold">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h3 className="mb-4 font-mono text-lg font-bold uppercase text-foreground">
-                    {service.title}
-                  </h3>
-                  <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {service.description}
-                  </p>
-                  <div className="mt-6 border-t-2 border-border/50 pt-4">
-                    <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
-                      &gt; {service.deliverables.length} DELIVERABLES
-                    </p>
-                  </div>
+        <section
+          className={styles.paths}
+          id="start"
+          aria-labelledby="paths-title"
+        >
+          <div className={styles.sectionHeading}>
+            <p className={styles.sectionLabel}>{homeExperience.pathsEyebrow}</p>
+            <h2 id="paths-title">{homeExperience.pathsTitle}</h2>
+          </div>
+          <div className={styles.pathGrid}>
+            {homeExperience.paths.map((path) => (
+              <Link className={styles.path} href={path.href} key={path.number}>
+                <div className={styles.pathTop}>
+                  <span>{path.number} /</span>
+                  <ArrowUpRight aria-hidden="true" size={21} />
                 </div>
-              </FadeIn>
+                <h3>{path.title}</h3>
+                <p>{path.description}</p>
+                <span className={styles.pathLink}>
+                  {path.link} <ArrowRight aria-hidden="true" size={16} />
+                </span>
+              </Link>
             ))}
           </div>
+        </section>
 
-          <div className="mt-16 text-center">
-            <Link
-              className="font-mono text-sm font-bold uppercase tracking-widest text-primary underline decoration-2 underline-offset-8 transition-colors hover:text-foreground"
-              href="/services"
-            >
-              VIEW_FULL_SPECS //
-            </Link>
+        <section className={styles.approach} aria-labelledby="approach-title">
+          <div className={styles.approachInner}>
+            <div className={styles.approachCopy}>
+              <p className={styles.sectionLabel}>
+                {homeExperience.approachEyebrow}
+              </p>
+              <h2 id="approach-title">{homeExperience.approachTitle}</h2>
+              <p>{homeExperience.approachDescription}</p>
+              <Link className={styles.textLink} href="/how-it-works">
+                See how we work <ArrowRight aria-hidden="true" size={17} />
+              </Link>
+            </div>
+            <div className={styles.methodVisual}>
+              <div className={styles.imageFrame}>
+                <Image
+                  src="/images/workflow_schema.avif"
+                  alt="An illustration of a connected workflow"
+                  fill
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  className={styles.workflowImage}
+                />
+              </div>
+              <div className={styles.imageCaption}>
+                <span>THE WORKFLOW</span>
+                <span>CONSIDERED, END TO END ↗</span>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+          <div className={styles.principles}>
+            {homeExperience.principles.map((principle, index) => (
+              <div key={principle.title}>
+                <span>0{index + 1}</span>
+                <h3>{principle.title}</h3>
+                <p>{principle.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      <LiveProductsShowcase />
+        <InstantRoiSizer />
 
-      <ProofSection />
-
-      <Testimonials />
-
-      <HowWeWorkSection steps={siteContent.process} />
-
-      <LeadCaptureForm />
-
-      <ConversionCTA />
+        <section className={styles.finalCta}>
+          <div>
+            <p className={styles.sectionLabel}>{homeExperience.finalEyebrow}</p>
+            <h2>{homeExperience.finalTitle}</h2>
+            <p>{homeExperience.finalDescription}</p>
+          </div>
+          <Link className={styles.primaryButton} href={getPrimaryCtaHref()}>
+            {siteContent.positioning.primaryCTA.label}
+            <ArrowUpRight aria-hidden="true" size={18} />
+          </Link>
+        </section>
+      </div>
     </>
   );
 }

@@ -2503,3 +2503,67 @@ export const getPrimaryCtaHref = (): string => {
 
 export const getContactEmailHref = (): string =>
   `mailto:${siteContent.contact.email}`;
+
+/** Short-form homepage copy; detailed service content remains in siteContent. */
+export const homeExperience = {
+  eyebrow: "AI automation, thoughtfully engineered",
+  intro:
+    "We turn complex workflows into useful AI systems—with people, oversight, and the real world in mind.",
+  diagramLabel: "A better way to work",
+  diagramSteps: [
+    "Your workflow",
+    "Thoughtful automation",
+    "Human oversight",
+    "Work moves forward",
+  ],
+  pathsEyebrow: "Find your starting point",
+  pathsTitle: "Good systems start with a clear next step.",
+  paths: [
+    {
+      number: "01",
+      title: "Build with us",
+      description:
+        "Bring us a workflow. We’ll help you design and deliver the right system.",
+      href: "/services",
+      link: "Explore services",
+    },
+    {
+      number: "02",
+      title: "Try a tool",
+      description:
+        "Explore an idea, assess readiness, or put a workflow to the test.",
+      href: "/tools",
+      link: "Explore tools",
+    },
+    {
+      number: "03",
+      title: "Explore the catalog",
+      description:
+        "See the building blocks and systems available for your next project.",
+      href: "/catalog",
+      link: "Browse the catalog",
+    },
+  ],
+  approachEyebrow: "The AIAS approach",
+  approachTitle: "Make the complicated feel simple.",
+  approachDescription:
+    "The best automation fits the way your team works. We map the process, design the safeguards, and build for the people who will use it.",
+  principles: [
+    {
+      title: "Start with the work",
+      description: "Understand the workflow before choosing the technology.",
+    },
+    {
+      title: "Keep people in control",
+      description: "Make ownership, decisions, and exceptions clear.",
+    },
+    {
+      title: "Build for real life",
+      description: "Test, document, and plan for what happens next.",
+    },
+  ],
+  finalEyebrow: "A good place to begin",
+  finalTitle: "Let’s make work flow better.",
+  finalDescription:
+    "Tell us what’s slowing your team down. We’ll explore a practical next step together.",
+} as const;

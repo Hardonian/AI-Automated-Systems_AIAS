@@ -30,6 +30,119 @@ test.describe("@smoke AIAS Landing & Workflow Smoke Test", () => {
       .toBe(true);
   });
 
+  test("Workflow Proof Sprint is discoverable and offers private inbound contact", async ({
+    page,
+  }) => {
+    await page.goto("/services");
+    await page
+      .getByRole("link", {
+        name: "Private AI Workflow Proof Sprint",
+        exact: true,
+      })
+      .click();
+    await expect(page).toHaveURL(/\/p\/workflow-proof-sprint\/?$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Find out whether AI gives your support team time back",
+    );
+    await expect(
+      page.getByRole("heading", {
+        name: "CAD $1,500 founding pilot",
+        level: 2,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Request a fit check" }),
+    ).toHaveAttribute(
+      "href",
+      "https://api.aiautomatedsystems.ca/contact?product=workflow-proof-sprint",
+    );
+    await expect(
+      page.getByText(/Do not send tickets, customer data/),
+    ).toBeVisible();
+    await page
+      .getByRole("link", { name: "What we measure", exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/what-we-measure\/?$/);
+
+    const inquiryUrl =
+      "https://api.aiautomatedsystems.ca/contact?product=workflow-proof-sprint";
+    await page.route(inquiryUrl, async (route) => {
+      expect(route.request().method()).toBe("GET");
+      await route.fulfill({ status: 200, body: "Isolated intake navigation" });
+    });
+    await page.goBack();
+    await page.getByRole("link", { name: "Request a fit check" }).click();
+    await expect(page).toHaveURL(inquiryUrl);
+    await expect(page.getByText("Isolated intake navigation")).toBeVisible();
+  });
+
+  test("Enterprise buyers can review the scope and reach tagged intake on mobile", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/services");
+    await page
+      .getByRole("link", { name: "Explore enterprise engagements" })
+      .click();
+    await expect(page).toHaveURL(/\/hire\/?$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Make critical workflows easier to run and safer to change",
+    );
+    const inquiry =
+      "https://api.aiautomatedsystems.ca/contact?product=enterprise-consulting";
+    const consultation = page
+      .getByRole("link", {
+        name: "Request a consultation",
+        exact: true,
+      })
+      .first();
+    await expect(consultation).toBeInViewport();
+    await page.evaluate(() => document.fonts.ready);
+    expect(
+      await consultation.evaluate((link) => {
+        const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+        let text = walker.nextNode();
+        while (text && !text.textContent?.trim()) {
+          text = walker.nextNode();
+        }
+        if (!text) {
+          return false;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const bounds = link.getBoundingClientRect();
+        const label = range.getBoundingClientRect();
+        return label.left >= bounds.left && label.right <= bounds.right;
+      }),
+    ).toBe(true);
+    await expect(consultation).toHaveAttribute("href", inquiry);
+    await expect(
+      page.getByRole("link", { name: "Review our work", exact: true }),
+    ).toHaveAttribute("href", "/work");
+    await expect(
+      page.getByRole("link", { name: "See the fixed-scope pilot" }),
+    ).toHaveAttribute("href", "/p/workflow-proof-sprint");
+    for (const track of siteContent.consultancyTracks) {
+      await expect(
+        page.getByRole("link", { name: track.ctaLabel, exact: true }),
+      ).toHaveAttribute("href", inquiry);
+    }
+    await page.route(inquiry, async (route) => {
+      expect(route.request().method()).toBe("GET");
+      await route.fulfill({ status: 200, body: "Isolated enterprise intake" });
+    });
+    await consultation.click();
+    await expect(page).toHaveURL(inquiry);
+    await expect(page.getByText("Isolated enterprise intake")).toBeVisible();
+    await page.goto("/contact");
+    await expect(
+      page.getByRole("link", {
+        name: "Request a consultation",
+        exact: true,
+      }),
+    ).toHaveAttribute("href", inquiry);
+  });
+
   test("Contact intake flow is functional", async ({ page }) => {
     await page.goto("/contact");
 

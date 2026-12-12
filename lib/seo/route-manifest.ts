@@ -110,9 +110,9 @@ export const ROUTE_MANIFEST: RouteManifestEntry[] = [
   },
   {
     path: "/contact",
-    title: "Book a Free AI Automation Diagnostic Call | AIAS",
+    title: "Contact AIAS | Enterprise Automation Inquiries",
     description:
-      "Book a diagnostic, request an architecture review, or submit your AI stack intake for governance-first implementation planning.",
+      "Request an enterprise automation consultation or architecture review. Share the workflow, outcome, and existing constraints without sending sensitive records.",
     canonical: "/contact",
     priority: 0.7,
     changeFrequency: "monthly",
@@ -223,6 +223,24 @@ export const ROUTE_MANIFEST: RouteManifestEntry[] = [
       "Sanitized public demo of the AIAS operator console using mock pipeline data.",
     canonical: "/operator-demo",
     priority: 0.55,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "/p/comfyui-workflow-pack",
+    title: "ComfyUI Workflow Packs | AI Automated Systems",
+    description:
+      "Eight local-first ComfyUI packs — 24 production workflows for starter generation, blog visuals, thumbnails, podcast art, style transfer, product photos, social, and portraits. Buy once, run on your own GPU.",
+    canonical: "/p/comfyui-workflow-pack",
+    priority: 0.7,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "/p/workflow-proof-sprint",
+    title: "Private AI Workflow Proof Sprint | AI Automated Systems",
+    description:
+      "Measure whether AI-assisted support triage saves labor without lowering quality. One workflow, human review, and a decision brief from a fixed-scope pilot.",
+    canonical: "/p/workflow-proof-sprint",
+    priority: 0.7,
     changeFrequency: "monthly",
   },
   {

@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+- Refined the enterprise buyer journey across Services, Hire, and Contact. Added a direct project inquiry, clarified procurement and handoff expectations, and replaced unsupported guarantees and booking CTAs on the Hire page with scoped review criteria and an existing tagged intake.
+
+- Added `/p/workflow-proof-sprint`, a fixed-scope support-operations pilot that compares manual and AI-assisted labor and quality. Linked it from Services and registered the canonical route for discovery. Inquiries use the existing tagged enterprise contact form; no checkout or intake backend changes.
+
+## [1.2.1] - 2026-11-13
+
+- Shipped the `/p/comfyui-workflow-pack` product landing page showcasing all eight ComfyUI workflow packs (24 production workflows, $19–$29) with live Gumroad checkout links and an ItemList JSON-LD schema, closing the 404 that the `/pricing` Tier-1 card and the ComfyUI launch article were linking to. Route registered in the SEO route manifest, sitemap, and canonical metadata.
+
 ## [1.2.0] - 2026-11-01
 
 - Deployed Autonomous Self-Maintaining, Self-Serving, and Interactive Engineering Upgrades:

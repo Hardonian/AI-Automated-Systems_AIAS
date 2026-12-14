@@ -12,6 +12,7 @@ import {
 import { ThreeProngedSection } from "@/components/home/three-pronged-section";
 import { OutcomesSection } from "@/components/home/outcomes-section";
 import {
+  FAQSchema,
   OrganizationSchema,
   ServiceListSchema,
   WebSiteSchema,
@@ -62,6 +63,7 @@ export default function HomePage() {
     <>
       <WebSiteSchema hasSiteSearch={true} />
       <OrganizationSchema />
+      <FAQSchema faqs={siteContent.faq} />
       <ServiceListSchema
         services={siteContent.services.map((service) => ({
           name: service.title,

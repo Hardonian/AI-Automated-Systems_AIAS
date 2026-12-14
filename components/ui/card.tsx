@@ -1,7 +1,5 @@
 "use client";
 
-"use client";
-
 import { motion } from "framer-motion";
 import * as React from "react";
 
@@ -37,8 +35,8 @@ const Card = React.forwardRef<
     <MotionDiv
       ref={ref}
       className={cn(
-        "rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-all duration-200",
-        hover && "hover:border-primary/20 hover:shadow-lg",
+        "rounded-none border-2 border-border bg-card text-card-foreground shadow-card transition-all duration-200",
+        hover && "hover:border-primary",
         gradient && "bg-gradient-to-br from-card to-card/50",
         className,
       )}
@@ -68,7 +66,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-2xl font-semibold leading-none tracking-tight text-transparent",
+      "text-2xl font-bold leading-tight tracking-tight text-foreground",
       className,
     )}
     {...props}

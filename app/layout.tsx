@@ -2,7 +2,11 @@ import "./globals.css";
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { ReactNode } from "react";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import {
+  Space_Grotesk,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 
 const fontHeading = Space_Grotesk({
   subsets: ["latin"],
@@ -10,10 +14,16 @@ const fontHeading = Space_Grotesk({
   variable: "--font-heading",
 });
 
-const fontBody = JetBrains_Mono({
+const fontBody = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "optional",
   variable: "--font-body",
+});
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "optional",
+  variable: "--font-mono",
 });
 
 import { Footer } from "@/components/layout/footer";
@@ -190,7 +200,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <WebSiteSchema hasSiteSearch={false} />
       </head>
       <body
-        className={`min-h-dvh antialiased ${fontHeading.variable} ${fontBody.variable}`}
+        className={`min-h-dvh antialiased ${fontHeading.variable} ${fontBody.variable} ${fontMono.variable}`}
       >
         <EnhancedErrorBoundary>
           <ThemeProvider>

@@ -47,10 +47,10 @@ export function ThreeProngedSection() {
             <Sparkles className="h-3.5 w-3.5" />
             <span>Three-Pronged Architecture // Choose Your Track</span>
           </div>
-          <h2 className="text-3xl font-black uppercase tracking-tighter sm:text-5xl">
-            HOW YOU ENGAGE WITH AIAS
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+            How You Engage With AIAS
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl font-mono text-base text-muted-foreground">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             From instant browser-based simulation tools to bespoke enterprise
             systems engineering and ready-to-deploy software packages.
           </p>
@@ -98,7 +98,7 @@ export function ThreeProngedSection() {
                   </h3>
                 </div>
 
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground line-clamp-2">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
                   {pillar.tagline}
                 </p>
               </button>
@@ -141,9 +141,9 @@ export function ThreeProngedSection() {
                       {activePillar.highlights.map((highlight) => (
                         <li
                           key={highlight}
-                          className="flex items-start gap-2 text-xs font-medium text-muted-foreground"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground/90"
                         >
-                          <CheckCircle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" />
+                          <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
                           <span>{highlight}</span>
                         </li>
                       ))}

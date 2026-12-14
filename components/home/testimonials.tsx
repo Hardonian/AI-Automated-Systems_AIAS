@@ -26,11 +26,11 @@ export function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           className="mb-14 text-center"
         >
-          <span className="text-sm font-semibold uppercase tracking-wider text-primary">
-            Real work, real clients
+          <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary">
+            Verified Delivery // Real Clients
           </span>
           <h2 className={`${TYPOGRAPHY.h2} mb-4 mt-3`}>Recent Engagements</h2>
-          <p className="mx-auto max-w-2xl text-muted-foreground">
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground">
             Actual projects with named clients. Each one shipped with governance
             artifacts, documented handoff, and measurable outcomes.
           </p>
@@ -45,63 +45,69 @@ export function Testimonials() {
               viewport={{ once: true }}
               whileInView={{ opacity: 1, y: 0 }}
             >
-              <div className="group h-full rounded-2xl border bg-card p-7 transition-all hover:border-primary/30 hover:shadow-xl">
-                {/* Client header */}
-                <div className="mb-5 flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Client
-                    </p>
-                    <p className="mt-0.5 text-lg font-bold">{study.client}</p>
+              <div className="group flex h-full flex-col justify-between border-2 border-border bg-card p-7 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-primary">
+                <div>
+                  {/* Client header */}
+                  <div className="mb-5 flex items-center justify-between border-b border-border/80 pb-4">
+                    <div>
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                        Client
+                      </p>
+                      <p className="mt-0.5 text-lg font-bold text-foreground">
+                        {study.client}
+                      </p>
+                    </div>
+                    {study.projectUrl && (
+                      <a
+                        href={study.projectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 border border-border bg-surface-muted px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
+                      >
+                        Live
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
-                  {study.projectUrl && (
-                    <a
-                      href={study.projectUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-                    >
-                      Live
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
-                </div>
 
-                <h3 className="text-xl font-bold">{study.title}</h3>
+                  <h3 className="text-xl font-bold text-foreground">
+                    {study.title}
+                  </h3>
 
-                {/* Challenge / Solution */}
-                <div className="mt-5 space-y-3">
-                  <div className="rounded-xl bg-destructive/5 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-destructive/70">
-                      Challenge
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed">
-                      {study.challenge}
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-primary/5 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-primary/70">
-                      What we did
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed">
-                      {study.solution}
-                    </p>
+                  {/* Challenge / Solution */}
+                  <div className="mt-5 space-y-3">
+                    <div className="border-l-2 border-destructive bg-destructive/5 p-4">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-destructive">
+                        Challenge
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">
+                        {study.challenge}
+                      </p>
+                    </div>
+                    <div className="border-l-2 border-primary bg-primary/5 p-4">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+                        What we built
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">
+                        {study.solution}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 {/* Results */}
-                <div className="mt-5">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Outcomes
+                <div className="mt-6 border-t border-border/80 pt-5">
+                  <p className="mb-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Measured Outcomes
                   </p>
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-2">
                     {study.results.map((result) => (
                       <li
                         key={result}
-                        className="flex items-start gap-2 text-sm"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground"
                       >
-                        <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                        {result}
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-primary" />
+                        <span>{result}</span>
                       </li>
                     ))}
                   </ul>

@@ -91,9 +91,9 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Offer structure"
-        title="How money flows in AIAS engagements"
-        description="Four engagement tiers with explicit outcomes: Sovereign Digital Assets, Audit Sprints, Full-Stack Implementation, and Ongoing Governance. We price by risk surface, integration depth, and operating criticality."
+        eyebrow="Engagement Models"
+        title="Transparent Engagement Tiers & Investment Ranges"
+        description="Four engagement tiers with explicit outcomes: Sovereign Digital Assets, Audit Sprints, Full-Stack Implementation, and Ongoing Governance. Scoped by risk surface, integration depth, and operating criticality."
       />
 
       <PageSection>

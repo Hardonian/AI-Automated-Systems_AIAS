@@ -93,14 +93,14 @@ export function OutcomesSection() {
             {outcomes.map((outcome, index) => (
               <motion.div
                 key={outcome.label}
-                className="group relative overflow-hidden rounded-2xl border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg"
+                className="group relative overflow-hidden border-2 border-border bg-card p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-primary"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.08 }}
               >
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 transition-colors group-hover:bg-primary/20">
+                  <div className="flex h-10 w-10 items-center justify-center border border-primary/40 bg-primary/10 transition-colors group-hover:bg-primary/20">
                     <outcome.icon className="h-5 w-5 text-primary" />
                   </div>
                 </div>
@@ -140,25 +140,27 @@ export function OutcomesSection() {
             {deliverables.map((category, index) => (
               <motion.div
                 key={category.title}
-                className="rounded-2xl border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg"
+                className="border-2 border-border bg-card p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-primary"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.08 }}
               >
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                  <div className="flex h-10 w-10 items-center justify-center border border-primary/40 bg-primary/10">
                     <category.icon className="h-5 w-5 text-primary" />
                   </div>
-                  <h4 className="font-bold">{category.title}</h4>
+                  <h4 className="font-bold text-foreground">
+                    {category.title}
+                  </h4>
                 </div>
                 <ul className="space-y-2.5">
                   {category.items.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-sm text-muted-foreground"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
                     >
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-primary" />
                       {item}
                     </li>
                   ))}

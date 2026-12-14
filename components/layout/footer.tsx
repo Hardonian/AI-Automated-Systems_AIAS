@@ -102,7 +102,7 @@ export function Footer() {
                 AIAS / Systems Lab
               </h3>
             </div>
-            <p className="mb-6 max-w-sm text-xs leading-relaxed text-muted-foreground">
+            <p className="mb-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {siteContent.brand.description}
             </p>
 

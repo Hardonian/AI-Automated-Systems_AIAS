@@ -26,7 +26,7 @@ export function PageLoader() {
 
 export function CardSkeleton() {
   return (
-    <div className="space-y-4 rounded-xl border border-border bg-card p-6">
+    <div className="space-y-4 rounded-none border border-border bg-card p-6">
       <Skeleton className="h-6 w-3/4" />
       <Skeleton className="h-4 w-full" />
       <Skeleton className="h-4 w-5/6" />
@@ -36,8 +36,8 @@ export function CardSkeleton() {
 
 export function FeatureCardSkeleton() {
   return (
-    <div className="space-y-4 rounded-xl border-2 border-border bg-card p-6">
-      <Skeleton className="h-14 w-14 rounded-xl" />
+    <div className="space-y-4 rounded-none border-2 border-border bg-card p-6">
+      <Skeleton className="h-14 w-14 rounded-none" />
       <Skeleton className="h-6 w-3/4" />
       <Skeleton className="h-4 w-full" />
       <Skeleton className="h-4 w-5/6" />

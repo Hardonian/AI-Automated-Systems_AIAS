@@ -75,7 +75,7 @@ export function SpotlightCard({
       onMouseLeave={handleMouseLeave}
       onMouseMove={handleMouseMove}
       className={cn(
-        "relative group rounded-2xl p-6 transition-all duration-300",
+        "relative group rounded-none p-6 transition-all duration-300",
         "glass-morphism",
         "border border-white/10",
         "hover:border-cyan-500/30 hover:shadow-[0_0_30px_rgba(6,182,212,0.3)]",
@@ -84,7 +84,7 @@ export function SpotlightCard({
     >
       {/* Spotlight gradient overlay */}
       <div
-        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-none opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background: `radial-gradient(${spotlightSize}px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), ${spotlightColor}, rgba(168, 85, 247, 0.1), transparent 40%)`,
         }}
@@ -94,9 +94,9 @@ export function SpotlightCard({
       <div className="relative z-10">{children}</div>
 
       {/* Shine effect on border */}
-      <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+      <div className="pointer-events-none absolute inset-0 rounded-none opacity-0 transition-opacity duration-500 group-hover:opacity-100">
         <div
-          className="absolute inset-0 rounded-2xl"
+          className="absolute inset-0 rounded-none"
           style={{
             background: `radial-gradient(${spotlightSize * 0.8}px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), transparent 40%, rgba(6, 182, 212, 0.1))`,
           }}

@@ -26,7 +26,7 @@ export function OutcomesPatternSection({
           {examples.map((example) => (
             <article
               key={example.title}
-              className="rounded-xl border bg-card p-5"
+              className="rounded-none border bg-card p-5"
             >
               <h3 className="font-semibold">{example.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">

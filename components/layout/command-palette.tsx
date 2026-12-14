@@ -60,7 +60,39 @@ export interface CommandItem {
 }
 
 const COMMAND_ITEMS: CommandItem[] = [
-  // Interactive Tools
+  // Flagship Platform & Interactive Tools
+  {
+    id: "platform-gatekeeper",
+    title: "Gatekeeper Control Plane Studio",
+    description:
+      "Live execution firewall, Merkle flight recorder replay, sovereign model arbitrage, B2B clearinghouse, and board assurance dossier.",
+    category: "Tools",
+    href: "/gatekeeper",
+    icon: Cpu,
+    badge: "Flagship",
+    keywords: [
+      "gatekeeper",
+      "firewall",
+      "flight recorder",
+      "replay",
+      "merkle",
+      "arbitrage",
+      "clearinghouse",
+      "escrow",
+      "assurance",
+    ],
+  },
+  {
+    id: "tool-trace-auditor",
+    title: "Bring-Your-Own-Trace Risk Auditor",
+    description:
+      "100% local in-browser JSON payload scanner for PII, missing approval gates, prompt injection, and auto-generated Zod guardrails.",
+    category: "Tools",
+    href: "/tools#trace-risk-auditor",
+    icon: ShieldAlert,
+    badge: "Zero-Server",
+    keywords: ["trace", "auditor", "json", "pii", "zod", "guardrail", "rescue"],
+  },
   {
     id: "tool-hub",
     title: "Quick Tools Command Center",

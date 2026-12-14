@@ -31,7 +31,7 @@ export function FAQSection({
         {entries.map((entry) => (
           <article
             key={entry.question}
-            className="rounded-xl border bg-card p-5"
+            className="rounded-none border bg-card p-5"
           >
             <h3 className="font-semibold">{entry.question}</h3>
             <p className="mt-2 text-muted-foreground">{entry.answer}</p>

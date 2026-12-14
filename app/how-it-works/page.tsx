@@ -94,7 +94,7 @@ export default function HowItWorksPage() {
             {siteContent.howItWorksPage.boundaryModel.map((boundary) => (
               <article
                 key={boundary.layer}
-                className="rounded-xl border bg-background/70 p-5"
+                className="rounded-none border bg-background/70 p-5"
               >
                 <h3 className="text-lg font-semibold">{boundary.layer}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">

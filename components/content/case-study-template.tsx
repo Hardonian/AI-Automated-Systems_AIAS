@@ -16,7 +16,7 @@ export function CaseStudyTemplate({
   anonymized = false,
 }: CaseStudyTemplateProps) {
   return (
-    <article className="rounded-xl border bg-card p-6">
+    <article className="rounded-none border bg-card p-6">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
         {anonymized ? "Anonymized case study" : "Case study"}
       </p>

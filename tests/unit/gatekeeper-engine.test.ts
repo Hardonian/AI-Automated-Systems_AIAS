@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  buildChainedLedger,
+  compilePolicyConfig,
   computeAssuranceProfile,
   createGatekeeper,
   createSeedFlightFrames,
@@ -12,6 +14,8 @@ import {
   SAMPLE_BUYER_PO,
   SAMPLE_SELLER_INVOICE,
   verifyClearinghouseContract,
+  verifyLedgerIntegrity,
+  wrapToolExecutor,
 } from "../../lib/gatekeeper";
 
 describe("@aias/gatekeeper end-to-end runtime engines", () => {
@@ -174,6 +178,101 @@ describe("@aias/gatekeeper end-to-end runtime engines", () => {
       "AIAS Board-Ready AI Governance & Assurance Dossier",
     );
     expect(profile.boardDossierMarkdown).toContain("PIPEDA");
+    expect(profile.boardDossierMarkdown).toContain("ISO/IEC 42001");
     expect(profile.boardDossierMarkdown).toContain("SOC 2-Aligned");
+  });
+
+  it("builds a tamper-evident Merkle-chained ledger and detects post-hoc verdict alteration", () => {
+    const frames = createSeedFlightFrames();
+    const ledger = buildChainedLedger(frames.map((f) => f.originalReceipt));
+    const verified = verifyLedgerIntegrity(ledger);
+
+    expect(verified.valid).toBe(true);
+    expect(verified.entryCount).toBe(5);
+    expect(verified.tamperedIndex).toBeNull();
+    expect(verified.merkleRoot).toHaveLength(64);
+
+    // Tamper with entry 1 verdict
+    const tampered = ledger.map((entry, idx) =>
+      idx === 1
+        ? {
+            ...entry,
+            receipt: {
+              ...entry.receipt,
+              verdict: "BLOCK_POLICY" as const,
+            },
+          }
+        : entry,
+    );
+    const failed = verifyLedgerIntegrity(tampered);
+    expect(failed.valid).toBe(false);
+    expect(failed.tamperedIndex).toBe(1);
+    expect(failed.reason).toContain("Tampered receipt");
+  });
+
+  it("wraps async tool executors with Gatekeeper enforcement, redaction, and circuit-breaker failure tracking", async () => {
+    const gate = createGatekeeper(DEFAULT_GATEKEEPER_POLICY);
+    const receivedPayloads: Array<Record<string, unknown>> = [];
+
+    const safeTool = wrapToolExecutor(
+      "route_ticket_queue",
+      async (redactedPayload) => {
+        receivedPayloads.push(redactedPayload);
+        return { routed: true };
+      },
+      gate,
+    );
+
+    const okRes = await safeTool(
+      { customerEmail: "ceo@acme.ca", queue: "enterprise" },
+      {
+        idempotencyKey: "idem_wrap_1",
+        traceId: "trc_wrap_1",
+        actor: "triage-bot",
+        amountUsd: 0,
+        confidenceScore: 0.97,
+      },
+    );
+
+    expect(okRes.executed).toBe(true);
+    expect(receivedPayloads[0]?.customerEmail).toBe("[REDACTED_EMAIL]");
+
+    // Blocked high-risk action never invokes downstream executor
+    let sideEffectFired = false;
+    const refundTool = wrapToolExecutor(
+      "issue_refund",
+      async () => {
+        sideEffectFired = true;
+        return { refunded: true };
+      },
+      gate,
+    );
+
+    const blockedRes = await refundTool(
+      { chargeId: "ch_123" },
+      {
+        idempotencyKey: "idem_wrap_2",
+        traceId: "trc_wrap_2",
+        actor: "support-bot",
+        amountUsd: 5000,
+        confidenceScore: 0.95,
+      },
+    );
+
+    expect(blockedRes.executed).toBe(false);
+    expect(sideEffectFired).toBe(false);
+    expect(blockedRes.receipt.verdict).toBe("HOLD_FOR_APPROVAL");
+
+    // Declarative policy compiler validates and catches invalid threshold
+    const compiledOk = compilePolicyConfig({
+      policyVersion: "pol-yaml-1",
+      maxAutoSpendUsd: 750,
+    });
+    expect(compiledOk.ok).toBe(true);
+
+    const compiledBad = compilePolicyConfig({
+      minAutoConfidence: 1.5,
+    });
+    expect(compiledBad.ok).toBe(false);
   });
 });

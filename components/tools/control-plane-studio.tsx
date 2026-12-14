@@ -1,15 +1,17 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Activity,
   AlertTriangle,
   ArrowRight,
+  Check,
   CheckCircle2,
   Download,
   FileCheck2,
   History,
+  Link2,
   Lock,
   Play,
   RefreshCw,
@@ -25,6 +27,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import {
+  buildChainedLedger,
   computeAssuranceProfile,
   createGatekeeper,
   createSeedFlightFrames,
@@ -36,6 +39,7 @@ import {
   SAMPLE_BUYER_PO,
   SAMPLE_SELLER_INVOICE,
   verifyClearinghouseContract,
+  verifyLedgerIntegrity,
   type ArbitrageInput,
   type ExecutionReceipt,
   type ExecutionVerdict,
@@ -228,9 +232,59 @@ export function ControlPlaneStudio() {
   );
 
   const [syncedToIntake, setSyncedToIntake] = useState(false);
+  const [copiedShareLink, setCopiedShareLink] = useState(false);
+  const [simulateTamper, setSimulateTamper] = useState(false);
   const { postMessage: postWorkspaceMessage } = useBroadcastChannel<{
     notes: string;
   }>("aias-workspace");
+
+  // Restore shared policy/arbitrage snapshot from URL hash (#gk=...)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const applyHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#gk=")) return;
+      try {
+        const decoded = JSON.parse(
+          decodeURIComponent(hash.slice(4)),
+        ) as Partial<{
+          tab: StudioTab;
+          cap: number;
+          runs: number;
+          routable: number;
+        }>;
+        if (decoded.tab) setActiveTab(decoded.tab);
+        if (typeof decoded.cap === "number") {
+          setPolicy((prev) => {
+            const next = { ...prev, maxAutoSpendUsd: decoded.cap! };
+            gatekeeperRef.current.updatePolicy(next);
+            return next;
+          });
+        }
+        if (typeof decoded.runs === "number") {
+          setArbitrageInput((prev) => ({
+            ...prev,
+            monthlyRuns: decoded.runs!,
+          }));
+        }
+        if (typeof decoded.routable === "number") {
+          setArbitrageInput((prev) => ({
+            ...prev,
+            deterministicRoutablePct: decoded.routable!,
+          }));
+        }
+      } catch {
+        // Ignore malformed external hash safely
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(applyHash);
+    window.addEventListener("hashchange", applyHash);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("hashchange", applyHash);
+    };
+  }, []);
 
   const updateLivePolicy = (partial: Partial<GatekeeperPolicy>) => {
     setPolicy((prev) => {
@@ -326,6 +380,73 @@ export function ControlPlaneStudio() {
     () => computeAssuranceProfile(policy, replayReport),
     [policy, replayReport],
   );
+
+  const ledgerVerification = useMemo(() => {
+    const chain = buildChainedLedger(frames.map((f) => f.originalReceipt));
+    if (simulateTamper && chain[0]) {
+      const tampered = chain.map((entry, idx) =>
+        idx === 0
+          ? {
+              ...entry,
+              receipt: {
+                ...entry.receipt,
+                verdict: "ALLOW" as const,
+              },
+            }
+          : entry,
+      );
+      return verifyLedgerIntegrity(tampered);
+    }
+    return verifyLedgerIntegrity(chain);
+  }, [frames, simulateTamper]);
+
+  const copyShareableStateLink = async () => {
+    if (typeof window === "undefined") return;
+    const statePayload = encodeURIComponent(
+      JSON.stringify({
+        tab: activeTab,
+        cap: policy.maxAutoSpendUsd,
+        runs: arbitrageInput.monthlyRuns,
+        routable: arbitrageInput.deterministicRoutablePct,
+      }),
+    );
+    const shareUrl = `${window.location.origin}${window.location.pathname}#gk=${statePayload}`;
+    window.history.replaceState(null, "", `#gk=${statePayload}`);
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShareLink(true);
+      setTimeout(() => setCopiedShareLink(false), 2000);
+    }
+  };
+
+  const downloadExecutiveJsonBundle = () => {
+    const bundle = {
+      generatedBy: "AIAS @aias/gatekeeper Control Plane Studio",
+      exportedAt: new Date().toISOString(),
+      policy,
+      ledgerIntegrity: ledgerVerification,
+      replayReport,
+      arbitrageResult,
+      clearinghouseResult,
+      assuranceProfile: {
+        score: assuranceProfile.score,
+        tier: assuranceProfile.tier,
+        tierLabel: assuranceProfile.tierLabel,
+        estimatedBlastRadiusReductionPct:
+          assuranceProfile.estimatedBlastRadiusReductionPct,
+        controls: assuranceProfile.controls,
+      },
+    };
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `aias-control-plane-bundle-${assuranceProfile.score}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const downloadBoardDossier = () => {
     const blob = new Blob([assuranceProfile.boardDossierMarkdown], {
@@ -679,6 +800,54 @@ export function ControlPlaneStudio() {
                 </span>
               </div>
             </div>
+          </div>
+
+          {/* Merkle Chain Tamper-Evident Verification Bar */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-2 border-border bg-surface-muted/60 p-4">
+            <div className="space-y-1">
+              <p className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-foreground">
+                {ledgerVerification.valid ? (
+                  <ShieldCheck
+                    className="h-4 w-4 text-success"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <ShieldAlert
+                    className="h-4 w-4 text-destructive"
+                    aria-hidden="true"
+                  />
+                )}
+                Merkle-Chained Ledger Integrity:{" "}
+                <span
+                  className={
+                    ledgerVerification.valid
+                      ? "text-success"
+                      : "text-destructive"
+                  }
+                >
+                  {ledgerVerification.valid
+                    ? "VERIFIED INTACT"
+                    : "TAMPER DETECTED"}
+                </span>
+              </p>
+              <p className="font-mono text-[11px] text-muted-foreground">
+                {ledgerVerification.reason}
+              </p>
+              <p className="font-mono text-[10px] text-primary break-all">
+                Merkle Root: {ledgerVerification.merkleRoot}
+              </p>
+            </div>
+            <Button
+              type="button"
+              size="sm"
+              variant={simulateTamper ? "default" : "outline"}
+              onClick={() => setSimulateTamper((prev) => !prev)}
+              className="rounded-none border-2 font-mono text-xs cursor-pointer"
+            >
+              {simulateTamper
+                ? "Restore Clean Ledger"
+                : "Simulate Post-Hoc Tampering"}
+            </Button>
           </div>
 
           {/* Quick Policy Tweaks Inside Replay */}
@@ -1309,6 +1478,46 @@ export function ControlPlaneStudio() {
                   <Download className="mr-2 h-4 w-4" aria-hidden="true" />
                   Download Board Dossier (.MD)
                 </Button>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={downloadExecutiveJsonBundle}
+                    className="rounded-none border-2 border-border font-mono text-[11px] font-bold uppercase hover:border-primary hover:text-primary cursor-pointer"
+                  >
+                    <Download
+                      className="mr-1.5 h-3.5 w-3.5"
+                      aria-hidden="true"
+                    />
+                    Export JSON
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={copyShareableStateLink}
+                    className="rounded-none border-2 border-border font-mono text-[11px] font-bold uppercase hover:border-primary hover:text-primary cursor-pointer"
+                  >
+                    {copiedShareLink ? (
+                      <>
+                        <Check
+                          className="mr-1.5 h-3.5 w-3.5 text-success"
+                          aria-hidden="true"
+                        />
+                        Link Copied
+                      </>
+                    ) : (
+                      <>
+                        <Link2
+                          className="mr-1.5 h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
+                        Share Link
+                      </>
+                    )}
+                  </Button>
+                </div>
               </div>
             </div>
           </div>

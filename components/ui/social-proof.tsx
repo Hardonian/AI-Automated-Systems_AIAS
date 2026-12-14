@@ -85,7 +85,7 @@ export function SocialProof({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="p-6 rounded-xl border border-border bg-card"
+              className="p-6 rounded-none border border-border bg-card"
             >
               {testimonial.rating && (
                 <div className="mb-4 flex gap-1">

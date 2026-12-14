@@ -60,7 +60,7 @@ export function HowWeWorkSection({ steps }: { steps: ProcessStep[] }) {
                   {/* Step number node */}
                   <div className="relative z-10 mx-auto mb-5 flex h-16 w-16 items-center justify-center">
                     <div
-                      className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${stepColors[index] || stepColors[0]}`}
+                      className={`absolute inset-0 rounded-none bg-gradient-to-br ${stepColors[index] || stepColors[0]}`}
                     />
                     <span className="relative text-lg font-extrabold text-primary">
                       {String(step.step).padStart(2, "0")}
@@ -93,7 +93,7 @@ export function HowWeWorkSection({ steps }: { steps: ProcessStep[] }) {
               >
                 <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center">
                   <div
-                    className={`absolute inset-0 rounded-xl bg-gradient-to-br ${stepColors[index] || stepColors[0]}`}
+                    className={`absolute inset-0 rounded-none bg-gradient-to-br ${stepColors[index] || stepColors[0]}`}
                   />
                   <span className="relative text-sm font-extrabold text-primary">
                     {String(step.step).padStart(2, "0")}

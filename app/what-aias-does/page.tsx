@@ -106,7 +106,7 @@ export default function WhatAiasDoesPage() {
             {capabilityMap.map((capability) => (
               <article
                 key={capability.title}
-                className="rounded-xl border bg-muted/30 p-4"
+                className="rounded-none border bg-muted/30 p-4"
               >
                 <h3 className="text-lg font-semibold">{capability.title}</h3>
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
@@ -127,7 +127,7 @@ export default function WhatAiasDoesPage() {
             Simple architecture view of how governance and orchestration map
             into growth and operations autopilot loops.
           </p>
-          <div className="mt-6 overflow-hidden rounded-xl border bg-slate-950 p-4 text-slate-100">
+          <div className="mt-6 overflow-hidden rounded-none border bg-slate-950 p-4 text-slate-100">
             <svg
               viewBox="0 0 960 420"
               className="h-auto w-full"
@@ -278,7 +278,10 @@ export default function WhatAiasDoesPage() {
           <h2 className="text-2xl font-bold">Engagement formats</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {engagements.map((engagement) => (
-              <article key={engagement.name} className="rounded-xl border p-4">
+              <article
+                key={engagement.name}
+                className="rounded-none border p-4"
+              >
                 <h3 className="text-lg font-semibold">{engagement.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {engagement.description}

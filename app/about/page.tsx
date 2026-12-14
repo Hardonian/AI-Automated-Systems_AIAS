@@ -50,7 +50,7 @@ export default function AboutPage() {
             </ul>
           </SurfaceCard>
           <SurfaceCard>
-            <div className="rounded-xl border bg-muted/30 p-4">
+            <div className="rounded-none border bg-muted/30 p-4">
               <FeatureIllustration className="h-36" type="agents" />
             </div>
             <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">

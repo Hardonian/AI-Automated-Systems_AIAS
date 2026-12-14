@@ -48,6 +48,72 @@ export default function DocsPage() {
         description={hero.description}
       />
 
+      <PageSection background="muted">
+        <div className="border-2 border-border bg-card p-6 shadow-card md:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+            <div>
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary">
+                SDK &amp; CLI Quickstart // @aias/gatekeeper
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-foreground">
+                Drop-In Deterministic Guardrails &amp; CI Trace Auditing
+              </h2>
+            </div>
+            <Link
+              href="/gatekeeper"
+              className="inline-flex items-center gap-1.5 border-2 border-primary bg-primary px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-card hover:-translate-y-0.5"
+            >
+              Launch Interactive Studio
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <div className="border border-border bg-background">
+              <p className="border-b border-border bg-surface-muted px-4 py-2 font-mono text-[11px] font-bold uppercase text-foreground">
+                1. Wrap Any LLM Tool Executor (TypeScript + Zod)
+              </p>
+              <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-foreground/90">
+                <code>{`import { createGatekeeper, wrapToolExecutor, buildChainedLedger } from "@/lib/gatekeeper";
+
+const gate = createGatekeeper({
+  policyVersion: "pol-prod-v1",
+  maxAutoSpendUsd: 1000,
+  minAutoConfidence: 0.85,
+  requireHumanApprovalForActions: ["issue_refund", "post_vendor_payout"],
+  enablePiiRedaction: true,
+  blockPromptInjection: true,
+  enforceIdempotency: true,
+  circuitBreakerFailureThreshold: 3,
+});
+
+const safeRefund = wrapToolExecutor("issue_refund", stripeRefundFn, gate);
+const result = await safeRefund(payload, { idempotencyKey, traceId, actor, amountUsd });
+// result.receipt carries canonical receiptHash + Merkle ledger compatibility`}</code>
+              </pre>
+            </div>
+
+            <div className="border border-border bg-background">
+              <p className="border-b border-border bg-surface-muted px-4 py-2 font-mono text-[11px] font-bold uppercase text-foreground">
+                2. Run Local-First Trace Audits in Terminal &amp; CI
+              </p>
+              <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-foreground/90">
+                <code>{`# Audit a sample incident trace locally
+pnpm gatekeeper:audit --sample
+
+# Enforce Gatekeeper in CI (exits non-zero on CRITICAL risk gaps)
+pnpm gatekeeper:audit ./traces/refund-agent.json --fail-on=CRITICAL
+
+# Verify Merkle-chained execution ledger integrity
+import { verifyLedgerIntegrity } from "@/lib/gatekeeper";
+const check = verifyLedgerIntegrity(chainedEntries);
+// -> { valid: true, merkleRoot: "...", tamperedIndex: null }`}</code>
+              </pre>
+            </div>
+          </div>
+        </div>
+      </PageSection>
+
       <PageSection>
         <div className="grid gap-6 lg:grid-cols-2">
           {categories.map((category) => {

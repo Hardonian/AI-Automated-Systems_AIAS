@@ -125,7 +125,8 @@
     "check:catalog-assets": "pnpm exec tsx scripts/check-catalog-assets.ts",
     "check:public-assets": "pnpm exec tsx scripts/check-public-assets.ts",
     "check:case-study-evidence": "pnpm exec tsx scripts/check-case-study-evidence.ts",
-    "check:route-intents": "pnpm exec tsx scripts/check-route-intents.ts"
+    "check:route-intents": "pnpm exec tsx scripts/check-route-intents.ts",
+    "gatekeeper:audit": "pnpm exec tsx scripts/gatekeeper-cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",

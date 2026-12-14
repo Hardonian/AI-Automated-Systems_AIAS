@@ -39,11 +39,11 @@ const frameworkSteps: FrameworkStep[] = [
 
 export function DiagnosticFrameworkDiagram() {
   return (
-    <div className="rounded-2xl border bg-background/80 p-5">
+    <div className="rounded-none border bg-background/80 p-5">
       <ol className="grid gap-4 md:grid-cols-5">
         {frameworkSteps.map((step, index) => (
           <li key={step.id} className="relative">
-            <article className="h-full rounded-xl border bg-card p-4 shadow-sm transition-transform hover:-translate-y-0.5">
+            <article className="h-full rounded-none border bg-card p-4 shadow-sm transition-transform hover:-translate-y-0.5">
               <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                 Step {step.id}
               </p>

@@ -51,7 +51,7 @@ export default function ProcessPage() {
             {siteContent.process.map((step, index) => (
               <article
                 key={step.step}
-                className="relative flex gap-6 rounded-2xl border bg-card p-6 transition-all hover:border-primary/20 hover:shadow-md"
+                className="relative flex gap-6 rounded-none border bg-card p-6 transition-all hover:border-primary/20 hover:shadow-md"
               >
                 <div className="flex shrink-0 flex-col items-center">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
@@ -77,7 +77,7 @@ export default function ProcessPage() {
 
           {/* Right: Visual */}
           <div className="sticky top-24 space-y-6">
-            <div className="rounded-2xl border bg-card p-6">
+            <div className="rounded-none border bg-card p-6">
               <h3 className="text-lg font-semibold">Workflow Engine</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 See how our agentic system processes inputs through
@@ -88,7 +88,7 @@ export default function ProcessPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border bg-gradient-to-br from-primary/5 to-accent/5 p-6">
+            <div className="rounded-none border bg-gradient-to-br from-primary/5 to-accent/5 p-6">
               <h3 className="text-lg font-semibold">Timeline</h3>
               <div className="mt-4 space-y-4">
                 <div className="flex items-center justify-between text-sm">
@@ -118,7 +118,7 @@ export default function ProcessPage() {
       {/* CTA Section */}
       <section className="border-t bg-muted/30 py-16">
         <div className="container">
-          <div className="mx-auto max-w-2xl rounded-2xl border bg-card p-8 text-center md:p-12">
+          <div className="mx-auto max-w-2xl rounded-none border bg-card p-8 text-center md:p-12">
             <h2 className="text-2xl font-bold md:text-3xl">
               Ready to start your automation journey?
             </h2>

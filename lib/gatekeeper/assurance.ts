@@ -70,12 +70,21 @@ export function computeAssuranceProfile(
 
   const controls: FrameworkControlRow[] = [
     {
-      framework: "PIPEDA / Canadian Privacy",
-      controlArea: "Ingress PII & Credential Redaction",
+      framework: "PIPEDA / Quebec Law 25",
+      controlArea: "Ingress PII Redaction & Consent Boundaries",
       status: policy.enablePiiRedaction ? "MET" : "GAP",
       evidence: policy.enablePiiRedaction
-        ? "Deterministic regex/token scrubbing active prior to model invocation."
-        : "Raw PII passes unmasked into downstream payloads.",
+        ? "Deterministic regex/token scrubbing active prior to model invocation; zero raw personal identifiers persisted."
+        : "Raw personal data passes unmasked into downstream payloads.",
+    },
+    {
+      framework: "ISO/IEC 42001 (AI Management System)",
+      controlArea: "Versioned Policy Contracts & Circuit Breakers",
+      status:
+        policy.circuitBreakerFailureThreshold <= 5 && policy.enforceIdempotency
+          ? "MET"
+          : "PARTIAL",
+      evidence: `Policy version ${policy.policyVersion}; circuit breaker trips after ${policy.circuitBreakerFailureThreshold} consecutive failures.`,
     },
     {
       framework: "SOC 2-Aligned Change & Access",
@@ -91,7 +100,7 @@ export function computeAssuranceProfile(
     },
     {
       framework: "EU AI Act High-Risk Oversight",
-      controlArea: "Replayable Audit Receipts & Human Override",
+      controlArea: "Replayable Merkle Receipts & Human Override",
       status:
         policy.enforceIdempotency && replay.regressionPassRatePct >= 80
           ? "MET"

@@ -9,6 +9,7 @@ import {
   SurfaceCard,
 } from "@/components/ui/section-primitives";
 import { Button } from "@/components/ui/button";
+import { BuyerLensPanel } from "@/components/pricing/buyer-lens-panel";
 import { PricingEngineSuite } from "@/components/pricing/pricing-engine-suite";
 
 export const metadata: Metadata = generateSEOMetadata({
@@ -122,6 +123,8 @@ export default function PricingPage() {
             </SurfaceCard>
           ))}
         </div>
+
+        <BuyerLensPanel />
 
         <PricingEngineSuite />
 

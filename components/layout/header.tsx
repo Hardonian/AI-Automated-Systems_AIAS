@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Button } from "@/components/ui/button";
@@ -65,6 +66,8 @@ const RESOURCE_GROUPS = [
 ];
 
 export function Header() {
+  const pathname = usePathname();
+
   return (
     <header
       className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl"
@@ -90,16 +93,26 @@ export function Header() {
           className="hidden items-center gap-5 lg:flex xl:gap-6"
           data-testid="header-primary-nav"
         >
-          {siteContent.navigation.primary.map((item) => (
-            <Link
-              key={item.href}
-              aria-label={`Navigate to ${item.label}`}
-              className="whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
-              href={item.href}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {siteContent.navigation.primary.map((item) => {
+            const isActive =
+              pathname === item.href ||
+              (item.href !== "/" && pathname?.startsWith(`${item.href}/`));
+            return (
+              <Link
+                key={item.href}
+                aria-current={isActive ? "page" : undefined}
+                aria-label={`Navigate to ${item.label}`}
+                className={`whitespace-nowrap border-b-2 py-1 font-mono text-xs font-bold uppercase tracking-wider transition-colors ${
+                  isActive
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-primary"
+                }`}
+                href={item.href}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
 
           {/* More / Resources Dropdown */}
           <DropdownMenu>

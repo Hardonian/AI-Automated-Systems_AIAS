@@ -41,7 +41,7 @@ export default function EcosystemPage() {
                 <rect
                   fill="none"
                   height="90"
-                  rx="10"
+                  rx="0"
                   stroke="currentColor"
                   strokeWidth="2"
                   width="150"

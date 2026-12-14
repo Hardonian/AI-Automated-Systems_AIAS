@@ -34,7 +34,7 @@ export function CapabilityMap() {
         <Link
           key={capability.title}
           href={capability.href}
-          className="group rounded-xl border bg-card p-5 transition-transform duration-200 ease-out hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="group rounded-none border bg-card p-5 transition-transform duration-200 ease-out hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <h3 className="text-base font-semibold">{capability.title}</h3>
           <p className="mt-2 text-sm text-muted-foreground">

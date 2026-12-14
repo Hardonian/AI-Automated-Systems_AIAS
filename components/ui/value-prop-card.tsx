@@ -56,7 +56,7 @@ export function ValuePropCard({
       >
         <CardHeader>
           <div className="mb-2 flex items-start justify-between">
-            <div className="rounded-xl bg-primary/10 p-3 text-primary">
+            <div className="rounded-none bg-primary/10 p-3 text-primary">
               <Icon className="h-6 w-6" />
             </div>
             {badge && (

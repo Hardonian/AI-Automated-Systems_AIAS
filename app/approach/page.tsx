@@ -43,7 +43,7 @@ export default function ApproachPage() {
             {siteContent.process.map((step) => (
               <article
                 key={step.step}
-                className="rounded-2xl border bg-card p-6"
+                className="rounded-none border bg-card p-6"
               >
                 <h2 className="text-xl font-semibold">
                   {step.step}. {step.title}
@@ -53,7 +53,7 @@ export default function ApproachPage() {
             ))}
           </div>
 
-          <div className="sticky top-24 rounded-2xl border bg-card p-6">
+          <div className="sticky top-24 rounded-none border bg-card p-6">
             <h3 className="text-lg font-semibold">Workflow execution model</h3>
             <p className="mt-2 text-sm text-muted-foreground">
               Every engagement uses deterministic checkpoints for quality,
@@ -68,7 +68,7 @@ export default function ApproachPage() {
 
       <section className="border-t bg-muted/30 py-16">
         <div className="container">
-          <div className="mx-auto max-w-2xl rounded-2xl border bg-card p-8 text-center md:p-12">
+          <div className="mx-auto max-w-2xl rounded-none border bg-card p-8 text-center md:p-12">
             <h2 className="text-2xl font-bold md:text-3xl">
               Ready to map your first automation workflow?
             </h2>

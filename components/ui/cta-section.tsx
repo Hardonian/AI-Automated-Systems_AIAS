@@ -45,7 +45,7 @@ export function CTASection({
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-border bg-card p-8 md:p-12",
+        "relative overflow-hidden rounded-none border border-border bg-card p-8 md:p-12",
         gradient && "bg-gradient-to-br from-card via-card/95 to-card/90",
         className,
       )}

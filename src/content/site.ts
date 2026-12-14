@@ -2647,64 +2647,74 @@ export const getContactEmailHref = (): string =>
 
 /** Short-form homepage copy; detailed service content remains in siteContent. */
 export const homeExperience = {
-  eyebrow: "AI automation, thoughtfully engineered",
+  eyebrow: "Deterministic AI Systems Consultancy",
   intro:
-    "We turn complex workflows into useful AI systems—with people, oversight, and the real world in mind.",
-  diagramLabel: "A better way to work",
-  diagramSteps: [
-    "Your workflow",
-    "Thoughtful automation",
-    "Human oversight",
-    "Work moves forward",
+    "We turn brittle AI experiments into production-grade automation—with explicit state machines, human approval gates, audit trails, and measurable operational ROI.",
+  proofStrip: [
+    { label: "Control Layer", value: "Deterministic state machines" },
+    { label: "Oversight", value: "Human-in-the-loop checkpoints" },
+    { label: "Auditability", value: "Versioned policy & event logs" },
+    { label: "Ownership", value: "Zero vendor lock-in" },
   ],
-  pathsEyebrow: "Find your starting point",
-  pathsTitle: "Good systems start with a clear next step.",
+  diagramLabel: "Governed Execution Loop",
+  diagramSteps: [
+    "Baseline & map the workflow",
+    "Enforce deterministic guardrails",
+    "Route exceptions to human review",
+    "Log every decision for audit",
+  ],
+  pathsEyebrow: "Three Ways to Start",
+  pathsTitle:
+    "Start with self-serve diagnostics, scoped sprints, or turnkey modules.",
   paths: [
     {
       number: "01",
-      title: "Build with us",
+      title: "Model ROI & Readiness",
       description:
-        "Bring us a workflow. We’ll help you design and deliver the right system.",
-      href: "/services",
-      link: "Explore services",
+        "Use our browser-based calculators, policy studio, and readiness scorecards to quantify upside before committing engineering budget.",
+      href: "/tools",
+      link: "Launch interactive tools",
     },
     {
       number: "02",
-      title: "Try a tool",
+      title: "Build With Our Architects",
       description:
-        "Explore an idea, assess readiness, or put a workflow to the test.",
-      href: "/tools",
-      link: "Explore tools",
+        "Move from diagnostic audit to a stabilized, production workflow in weeks—complete with runbooks, error recovery, and team handoff.",
+      href: "/services",
+      link: "Explore consultancy services",
     },
     {
       number: "03",
-      title: "Explore the catalog",
+      title: "Deploy Proven Modules",
       description:
-        "See the building blocks and systems available for your next project.",
+        "Adopt pre-engineered intake routers, governance kits, and execution fabrics tailored to your existing stack.",
       href: "/catalog",
       link: "Browse the catalog",
     },
   ],
-  approachEyebrow: "The AIAS approach",
-  approachTitle: "Make the complicated feel simple.",
+  approachEyebrow: "Why AIAS",
+  approachTitle: "Built for production reliability, not demo-day hype.",
   approachDescription:
-    "The best automation fits the way your team works. We map the process, design the safeguards, and build for the people who will use it.",
+    "Most AI pilots stall because prompts are treated like architecture. We separate deterministic control from constrained AI reasoning—so every workflow has clear ownership, predictable failure handling, and verifiable outcomes.",
   principles: [
     {
-      title: "Start with the work",
-      description: "Understand the workflow before choosing the technology.",
+      title: "Deterministic Control Planes",
+      description:
+        "Explicit state transitions, idempotency keys, retries, and circuit breakers keep workflows predictable under real-world load.",
     },
     {
-      title: "Keep people in control",
-      description: "Make ownership, decisions, and exceptions clear.",
+      title: "Policy Before Action",
+      description:
+        "Least-privilege permissions, PII masking, and human approval checkpoints ensure high-stakes decisions never bypass oversight.",
     },
     {
-      title: "Build for real life",
-      description: "Test, document, and plan for what happens next.",
+      title: "Baseline-First ROI",
+      description:
+        "We measure cycle time, error rates, and manual effort before writing code—then ship documented systems your team owns.",
     },
   ],
-  finalEyebrow: "A good place to begin",
-  finalTitle: "Let’s make work flow better.",
+  finalEyebrow: "Next Step",
+  finalTitle: "Ready to turn a fragile workflow into a reliable system?",
   finalDescription:
-    "Tell us what’s slowing your team down. We’ll explore a practical next step together.",
+    "Bring us your highest-friction operational bottleneck. We’ll map the constraints, quantify the ROI, and define a clear, bounded path to production.",
 } as const;

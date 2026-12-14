@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DiagnosticFrameworkDiagram } from "@/components/visual/DiagnosticFrameworkDiagram";
+import { SystemTopologyVisualizer } from "@/components/visual/SystemTopologyVisualizer";
 import {
   PageHero,
   PageSection,
@@ -34,6 +35,23 @@ export default function FrameworkPage() {
 
       <PageSection>
         <DiagnosticFrameworkDiagram />
+      </PageSection>
+
+      <PageSection background="muted">
+        <div className="mb-8 max-w-3xl">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary">
+            Interactive Control-Plane Simulation
+          </p>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight">
+            Inspect How Deterministic Guardrails Intercept Risk
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+            Step through each stage of an AIAS control plane—from strict Zod
+            schema validation to policy gates and audit runbooks—in normal or
+            fault-injection mode.
+          </p>
+        </div>
+        <SystemTopologyVisualizer />
       </PageSection>
 
       <PageSection>

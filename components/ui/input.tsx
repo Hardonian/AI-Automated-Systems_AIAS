@@ -1,7 +1,5 @@
 "use client";
 
-"use client";
-
 import { motion, HTMLMotionProps } from "framer-motion";
 import * as React from "react";
 
@@ -43,7 +41,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           aria-describedby={error ? `${props.id || "input"}-error` : undefined}
           aria-invalid={error ? "true" : undefined}
           className={cn(
-            "flex h-11 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm ring-offset-background transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-11 w-full rounded-none border-2 border-border bg-card px-4 py-3 text-sm ring-offset-background transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
             icon && iconPosition === "left" && "pl-10",
             icon && iconPosition === "right" && "pr-10",
             error && "border-destructive focus-visible:ring-destructive",

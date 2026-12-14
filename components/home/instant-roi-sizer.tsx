@@ -161,15 +161,14 @@ export function InstantRoiSizer() {
             <span>Interactive Value Engine // Real-Time Estimator</span>
           </div>
           <h2
-            className="text-3xl font-black uppercase tracking-tighter sm:text-5xl text-foreground"
+            className="text-3xl font-extrabold tracking-tight sm:text-5xl text-foreground"
             id="roi-sizer-heading"
           >
-            CALCULATE YOUR ANNUAL AUTOMATION CAPACITY
+            Calculate Your Annual Automation Capacity
           </h2>
-          <p className="mt-4 font-mono text-sm sm:text-base text-muted-foreground">
-            Drag your team parameters below to see exactly how many engineering
-            and operational hours — and how much hard capital — deterministic AI
-            systems can unlock for your business.
+          <p className="mt-4 text-base leading-relaxed sm:text-lg text-muted-foreground">
+            Adjust your team parameters below to estimate how many operational
+            hours—and how much capital—deterministic AI systems can unlock.
           </p>
         </div>
 

@@ -34,14 +34,20 @@ export function PageHero({
         className,
       )}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-cyan-900/20 via-background to-background pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none" />
       <div className={cn(getContainerClasses("default"), "relative z-10")}>
         <header className="mx-auto max-w-3xl text-center">
           {eyebrow && (
-            <p className={cn(TYPOGRAPHY.eyebrow, "text-primary")}>{eyebrow}</p>
+            <p
+              className={cn(
+                "font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary",
+              )}
+            >
+              {eyebrow}
+            </p>
           )}
           <h1 className={cn(TYPOGRAPHY.h2, "mt-3")}>{title}</h1>
-          <p className={cn(TYPOGRAPHY.body, "mt-4 text-muted-foreground")}>
+          <p className={cn(TYPOGRAPHY.body, "mt-5 text-muted-foreground")}>
             {description}
           </p>
           {children}

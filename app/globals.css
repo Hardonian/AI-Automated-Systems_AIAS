@@ -119,7 +119,9 @@
     /* ========================================
        TYPOGRAPHY
        ======================================== */
-    --font-mono: ui-monospace, monospace;
+    --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
     /* ========================================
        GRID BACKGROUND 
@@ -230,12 +232,36 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-family:
+      var(--font-body),
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      sans-serif;
+    line-height: 1.65;
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   }
 
   .dark body {

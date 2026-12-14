@@ -91,7 +91,7 @@ export function Header() {
       data-testid="header-nav-cluster"
       role="banner"
     >
-      <div className="container flex h-16 items-center justify-between px-4 min-[1800px]:max-w-none">
+      <div className="container flex h-16 items-center justify-between px-4 xl:max-w-none">
         <div>
           <Link
             aria-label="AI Automated Systems - Home"
@@ -107,14 +107,14 @@ export function Header() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-3 min-[1800px]:flex"
+          className="hidden items-center gap-3 xl:flex 2xl:gap-4"
           data-testid="header-primary-nav"
         >
           {siteContent.navigation.primary.map((item) => (
             <div key={item.href}>
               <Link
                 aria-label={`Navigate to ${item.label}`}
-                className="group relative flex items-center justify-center font-mono text-sm font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary"
+                className="group relative flex items-center justify-center whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary 2xl:text-sm 2xl:tracking-widest"
                 href={item.href}
               >
                 {item.label}
@@ -126,7 +126,7 @@ export function Header() {
           <div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="group flex items-center gap-1 font-mono text-sm font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary focus:outline-none cursor-pointer">
+                <button className="group flex items-center gap-1 whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary focus:outline-none cursor-pointer 2xl:text-sm 2xl:tracking-widest">
                   RESOURCES
                   <ChevronDown className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180" />
                 </button>
@@ -189,7 +189,7 @@ export function Header() {
           <ThemeToggle />
         </nav>
 
-        <div className="flex items-center gap-2 min-[1800px]:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <CommandPalette />
           <SoundToggle className="px-2" />
           <ThemeToggle />

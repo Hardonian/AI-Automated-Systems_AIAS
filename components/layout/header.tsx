@@ -24,20 +24,6 @@ const CommandPalette = dynamic(
     ),
   { ssr: false },
 );
-const SoundToggle = dynamic(
-  () =>
-    import("@/components/layout/sound-toggle").then(
-      (module) => module.SoundToggle,
-    ),
-  { ssr: false },
-);
-const SprintAvailabilityHUD = dynamic(
-  () =>
-    import("@/components/layout/sprint-availability-hud").then(
-      (module) => module.SprintAvailabilityHUD,
-    ),
-  { ssr: false },
-);
 const ThemeToggle = dynamic(
   () =>
     import("@/components/theme-toggle").then((module) => module.ThemeToggle),
@@ -46,40 +32,34 @@ const ThemeToggle = dynamic(
 
 const RESOURCE_GROUPS = [
   {
-    category: "Quick Tools & Simulators",
+    category: "Platform & Diagnostics",
     items: [
-      { label: "Tools Hub", href: "/tools" },
+      { label: "Gatekeeper Studio", href: "/gatekeeper" },
+      { label: "Trace Risk Auditor", href: "/tools#trace-risk-auditor" },
       { label: "AI Clarity Diagnostic", href: "/diagnostic" },
-      { label: "Policy Studio", href: "/tools/policy-studio" },
       { label: "ROI Calculator", href: "/roi-calculator" },
+      { label: "Policy Studio", href: "/tools/policy-studio" },
       { label: "Readiness Scorecard", href: "/readiness-checklist" },
-      { label: "Automation Simulator", href: "/automation-demo" },
-      { label: "Workflow Builder", href: "/workflows" },
     ],
   },
   {
-    category: "Consultancy & Catalog",
+    category: "Engage & Architecture",
     items: [
-      { label: "Hire Us to Build", href: "/hire" },
-      { label: "Product Catalog", href: "/catalog" },
-      { label: "Blueprints Library", href: "/blueprints" },
+      { label: "Hire AIAS to Build", href: "/hire" },
+      { label: "Contact / Intake", href: "/contact" },
       { label: "Systems Framework", href: "/framework" },
-      { label: "Build Log", href: "/build-log" },
-      { label: "FAQ", href: "/faq" },
+      { label: "Modules Catalog", href: "/catalog" },
+      { label: "Blueprints Library", href: "/blueprints" },
+      { label: "Engineering Blog", href: "/blog" },
     ],
   },
   {
-    category: "Live Lab",
+    category: "Company & Governance",
     items: [
-      { label: "★ Free AI Lab Audit", href: "/audit" },
-      {
-        label: "GPU Compute API",
-        href: "https://compute.aiautomatedsystems.ca",
-      },
-      {
-        label: "Private Inference",
-        href: "https://api.aiautomatedsystems.ca/p/private-inference-access",
-      },
+      { label: "About AIAS", href: "/about" },
+      { label: "Public Build Log", href: "/build-log" },
+      { label: "Certification Path", href: "/certification" },
+      { label: "FAQ", href: "/faq" },
     ],
   },
 ];
@@ -87,15 +67,15 @@ const RESOURCE_GROUPS = [
 export function Header() {
   return (
     <header
-      className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl"
+      className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl"
       data-testid="header-nav-cluster"
       role="banner"
     >
-      <div className="container flex h-16 items-center justify-between px-4 xl:max-w-none">
+      <div className="container flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div>
           <Link
             aria-label="AI Automated Systems - Home"
-            className="group flex items-center gap-3 text-lg font-black uppercase tracking-[0.16em] text-foreground hover:text-primary md:text-xl"
+            className="group flex items-center gap-2.5 text-lg font-black uppercase tracking-[0.16em] text-foreground hover:text-primary md:text-xl"
             href="/"
           >
             <span className="flex h-8 w-8 items-center justify-center border border-primary/40 bg-primary/10 font-mono text-[10px] font-bold text-primary transition-colors group-hover:border-primary">
@@ -107,72 +87,70 @@ export function Header() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-3 xl:flex 2xl:gap-4"
+          className="hidden items-center gap-5 lg:flex xl:gap-6"
           data-testid="header-primary-nav"
         >
           {siteContent.navigation.primary.map((item) => (
-            <div key={item.href}>
-              <Link
-                aria-label={`Navigate to ${item.label}`}
-                className="group relative flex items-center justify-center whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary 2xl:text-sm 2xl:tracking-widest"
-                href={item.href}
-              >
-                {item.label}
-              </Link>
-            </div>
+            <Link
+              key={item.href}
+              aria-label={`Navigate to ${item.label}`}
+              className="whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
+              href={item.href}
+            >
+              {item.label}
+            </Link>
           ))}
 
-          {/* Resources & Tools Dropdown */}
-          <div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button className="group flex items-center gap-1 whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary focus:outline-none cursor-pointer 2xl:text-sm 2xl:tracking-widest">
-                  RESOURCES
-                  <ChevronDown className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                className="mt-2 w-80 rounded-none border-2 border-border bg-background p-2 shadow-card"
+          {/* More / Resources Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="group flex items-center gap-1 whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary focus:outline-none cursor-pointer"
               >
-                {RESOURCE_GROUPS.map((group, gIdx) => (
-                  <div key={group.category}>
-                    {gIdx > 0 && (
-                      <DropdownMenuSeparator className="my-1.5 border-border" />
-                    )}
-                    <DropdownMenuLabel className="px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      {group.category}
-                    </DropdownMenuLabel>
-                    <div className="grid grid-cols-2 gap-1">
-                      {group.items.map((item) => (
-                        <DropdownMenuItem
-                          key={item.href}
-                          asChild
-                          className="rounded-none font-mono focus:bg-primary focus:text-primary-foreground cursor-pointer"
+                MORE
+                <ChevronDown className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="mt-2 w-80 rounded-none border-2 border-border bg-background p-2 shadow-card"
+            >
+              {RESOURCE_GROUPS.map((group, gIdx) => (
+                <div key={group.category}>
+                  {gIdx > 0 && (
+                    <DropdownMenuSeparator className="my-1.5 border-border" />
+                  )}
+                  <DropdownMenuLabel className="px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary">
+                    {group.category}
+                  </DropdownMenuLabel>
+                  <div className="grid grid-cols-2 gap-1">
+                    {group.items.map((item) => (
+                      <DropdownMenuItem
+                        key={item.href}
+                        asChild
+                        className="rounded-none font-mono focus:bg-primary focus:text-primary-foreground cursor-pointer"
+                      >
+                        <Link
+                          href={item.href}
+                          className="block w-full px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:text-primary-foreground"
                         >
-                          <Link
-                            href={item.href}
-                            className="block w-full px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider text-foreground transition-colors hover:text-primary-foreground"
-                          >
-                            {item.label}
-                          </Link>
-                        </DropdownMenuItem>
-                      ))}
-                    </div>
+                          {item.label}
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
                   </div>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+                </div>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
 
-          {/* Command Palette Search Trigger */}
-          <CommandPalette />
-
-          {/* Primary CTA */}
-          <div>
+          <div className="ml-2 flex items-center gap-2 border-l border-border pl-4">
+            <CommandPalette />
+            <ThemeToggle />
             <Button
               asChild
-              className="rounded-none border-2 border-primary bg-primary px-5 font-mono text-xs font-bold uppercase tracking-widest text-primary-foreground shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lg"
+              className="rounded-none border-2 border-primary bg-primary px-4 font-mono text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-card transition-all hover:-translate-y-0.5"
               size="sm"
             >
               <Link
@@ -183,15 +161,10 @@ export function Header() {
               </Link>
             </Button>
           </div>
-
-          <SoundToggle />
-          <SprintAvailabilityHUD />
-          <ThemeToggle />
         </nav>
 
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <CommandPalette />
-          <SoundToggle className="px-2" />
           <ThemeToggle />
           <MobileNav />
         </div>

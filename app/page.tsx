@@ -9,8 +9,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { ThreeProngedSection } from "@/components/home/three-pronged-section";
-import { OutcomesSection } from "@/components/home/outcomes-section";
 import {
   FAQSchema,
   OrganizationSchema,
@@ -25,21 +23,9 @@ import {
   siteContent,
 } from "@/src/content/site";
 
-const InstantRoiSizer = dynamic(() =>
-  import("@/components/home/instant-roi-sizer").then(
-    (module) => module.InstantRoiSizer,
-  ),
-);
-
 const InstantArchitectureBrief = dynamic(() =>
   import("@/components/home/instant-architecture-brief").then(
     (module) => module.InstantArchitectureBrief,
-  ),
-);
-
-const SystemTopologyVisualizer = dynamic(() =>
-  import("@/components/visual/SystemTopologyVisualizer").then(
-    (module) => module.SystemTopologyVisualizer,
   ),
 );
 
@@ -73,7 +59,7 @@ export default function HomePage() {
       />
 
       <div className="relative bg-background text-foreground">
-        {/* HERO SECTION */}
+        {/* 01 // HERO */}
         <section
           className="relative overflow-hidden border-b border-border research-field"
           aria-labelledby="hero-title"
@@ -122,15 +108,15 @@ export default function HomePage() {
                     variant="outline"
                     className="rounded-none border-2 border-border bg-card px-7 py-6 font-mono text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-all hover:border-primary hover:text-primary"
                   >
-                    <Link href={siteContent.positioning.secondaryCTA.href}>
-                      {siteContent.positioning.secondaryCTA.label}
+                    <Link href="/gatekeeper">
+                      Launch Gatekeeper Studio
                       <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                     </Link>
                   </Button>
                 </div>
 
                 {/* Proof / Trust Strip */}
-                <div className="mt-10 grid grid-cols-2 gap-3 border-t border-border/80 pt-6 sm:grid-cols-4">
+                <div className="mt-10 grid grid-cols-2 gap-4 border-t border-border/80 pt-6 sm:grid-cols-4">
                   {homeExperience.proofStrip.map((item) => (
                     <div key={item.label} className="space-y-1">
                       <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
@@ -195,17 +181,17 @@ export default function HomePage() {
                   </ol>
 
                   <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
-                    <span>Audit-ready by default</span>
-                    <a
-                      href="#start"
+                    <span>Try the live firewall runtime</span>
+                    <Link
+                      href="/gatekeeper"
                       className="inline-flex items-center gap-1 font-mono font-bold uppercase tracking-wider text-primary hover:underline"
                     >
-                      Explore paths
+                      Open Studio
                       <ArrowDownRight
                         className="h-3.5 w-3.5"
                         aria-hidden="true"
                       />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -213,7 +199,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* STARTING PATHS */}
+        {/* 02 // THREE CLEAR STARTING POINTS */}
         <section
           className="border-b border-border bg-surface/50 py-16 md:py-24"
           id="start"
@@ -249,7 +235,7 @@ export default function HomePage() {
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="mt-6 text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    <h3 className="mt-6 text-xl font-bold text-foreground transition-colors group-hover:text-primary">
                       {path.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -270,7 +256,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* THE AIAS APPROACH + WORKFLOW VISUAL */}
+        {/* 03 // WHY AIAS + ARCHITECTURE SCHEMA */}
         <section
           className="border-b border-border bg-background py-16 md:py-24"
           aria-labelledby="approach-title"
@@ -312,12 +298,19 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                <div className="mt-8">
+                <div className="mt-8 flex flex-wrap items-center gap-6">
                   <Link
-                    href="/how-it-works"
+                    href="/gatekeeper"
                     className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary hover:underline"
                   >
-                    See how we work
+                    Test the 5-module Gatekeeper Studio
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/how-it-works"
+                    className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:underline"
+                  >
+                    Read how we work
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -350,58 +343,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* LIVE INTERACTIVE CONTROL-PLANE TOPOLOGY */}
-        <section
-          aria-labelledby="topology-heading"
-          className="border-b border-border bg-surface/40 py-20 md:py-24"
-          id="live-topology"
-        >
-          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div className="max-w-3xl">
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                  Interactive Proof // Live Control Plane
-                </p>
-                <h2
-                  id="topology-heading"
-                  className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
-                >
-                  Stress-Test Our Deterministic Control Plane Live
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  Don’t take our word for it—step through the live state-machine
-                  topology below or inject a simulated fault to watch schema
-                  gates and policy checkpoints intercept risk in real time.
-                </p>
-              </div>
-              <Link
-                href="/tools#trace-risk-auditor"
-                className="inline-flex shrink-0 items-center gap-2 border-2 border-primary/50 bg-primary/10 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
-              >
-                Audit Your Own JSON Trace
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <SystemTopologyVisualizer />
-          </div>
-        </section>
-
-        {/* THREE-PRONGED ENGAGEMENT MODEL */}
-        <ThreeProngedSection />
-
-        {/* INSTANT ARCHITECTURE BRIEF GENERATOR */}
+        {/* 04 // INTERACTIVE 30-SECOND BLUEPRINT GENERATOR */}
         <InstantArchitectureBrief />
 
-        {/* OUTCOMES & DELIVERABLES */}
-        <OutcomesSection />
-
-        {/* INTERACTIVE ROI SIZER */}
-        <InstantRoiSizer />
-
-        {/* REAL CLIENT ENGAGEMENTS */}
+        {/* 05 // VERIFIED CLIENT ENGAGEMENTS */}
         <Testimonials />
 
-        {/* FINAL CONVERSION CTA */}
+        {/* 06 // FINAL CONVERSION CTA */}
         <section className="bg-surface/60 py-16 md:py-24">
           <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="border-2 border-border bg-card p-8 shadow-card md:p-12">
@@ -438,8 +386,8 @@ export default function HomePage() {
                     variant="outline"
                     className="rounded-none border-2 border-border px-7 py-6 font-mono text-xs font-bold uppercase tracking-[0.14em] hover:border-primary hover:text-primary"
                   >
-                    <Link href="/diagnostic">
-                      Run Free Diagnostic
+                    <Link href="/gatekeeper">
+                      Open Gatekeeper Studio
                       <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                     </Link>
                   </Button>

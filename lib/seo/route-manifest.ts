@@ -172,6 +172,15 @@ export const ROUTE_MANIFEST: RouteManifestEntry[] = [
     changeFrequency: "weekly",
   },
   {
+    path: "/gatekeeper",
+    title: "Gatekeeper Control Plane Studio | AI Automated Systems",
+    description:
+      "Run the live AIAS Gatekeeper runtime in your browser: execution firewall, cryptographic receipts, time-travel trace replay, sovereign model arbitrage, B2B clearinghouse, and board assurance dossiers.",
+    canonical: "/gatekeeper",
+    priority: 0.9,
+    changeFrequency: "weekly",
+  },
+  {
     path: "/hire",
     title: "Hire AI Automation Systems Engineers & Architects | AIAS",
     description:

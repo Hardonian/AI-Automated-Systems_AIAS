@@ -39,7 +39,7 @@ export const ROUTE_INTENTS = [
     id: "evaluate",
     buyerQuestion: "Which system, blueprint, or tool matches the pressure?",
     owner: "/catalog",
-    supporting: ["/tools", "/blueprints", "/docs"],
+    supporting: ["/gatekeeper", "/tools", "/blueprints", "/docs"],
     conversion: "/contact?ref=catalog",
   },
 ] as const satisfies readonly RouteIntent[];

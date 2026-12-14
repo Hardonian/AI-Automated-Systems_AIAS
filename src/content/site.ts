@@ -459,15 +459,12 @@ const rawSiteContent: SiteConfig = {
   },
   navigation: {
     primary: [
+      { label: "Gatekeeper", href: "/gatekeeper" },
       { label: "Services", href: "/services" },
-      { label: "Hire Us", href: "/hire" },
-      { label: "Quick Tools", href: "/tools" },
-      { label: "Product Catalog", href: "/catalog" },
-      { label: "Case Studies", href: "/case-studies" },
       { label: "How It Works", href: "/how-it-works" },
+      { label: "Proof", href: "/case-studies" },
       { label: "Pricing", href: "/pricing" },
-      { label: "Blog", href: "/blog" },
-      { label: "Contact", href: "/contact" },
+      { label: "Tools", href: "/tools" },
     ],
     resources: [
       { label: "Quick Tools Hub", href: "/tools" },
@@ -2663,33 +2660,33 @@ export const homeExperience = {
     "Route exceptions to human review",
     "Log every decision for audit",
   ],
-  pathsEyebrow: "Three Ways to Start",
+  pathsEyebrow: "Three Clear Starting Points",
   pathsTitle:
-    "Start with self-serve diagnostics, scoped sprints, or turnkey modules.",
+    "Test the live control plane, audit an existing workflow, or scope a build.",
   paths: [
     {
       number: "01",
-      title: "Model ROI & Readiness",
+      title: "Run Gatekeeper Live",
       description:
-        "Use our browser-based calculators, policy studio, and readiness scorecards to quantify upside before committing engineering budget.",
-      href: "/tools",
-      link: "Launch interactive tools",
+        "Stress-test our deterministic execution firewall, time-travel trace replay, sovereign model arbitrage, and B2B clearinghouse directly in your browser.",
+      href: "/gatekeeper",
+      link: "Launch Gatekeeper Studio",
     },
     {
       number: "02",
-      title: "Build With Our Architects",
+      title: "10-Day Rescue & Hardening",
       description:
-        "Move from diagnostic audit to a stabilized, production workflow in weeks—complete with runbooks, error recovery, and team handoff.",
+        "Bring us a flaky pilot or high-stakes workflow. We map failure modes, install deterministic guardrails, and deliver a build-or-fix architecture plan.",
       href: "/services",
-      link: "Explore consultancy services",
+      link: "Explore consultancy tracks",
     },
     {
       number: "03",
-      title: "Deploy Proven Modules",
+      title: "Audit Your Own Payload",
       description:
-        "Adopt pre-engineered intake routers, governance kits, and execution fabrics tailored to your existing stack.",
-      href: "/catalog",
-      link: "Browse the catalog",
+        "Paste an anonymized JSON trace locally in your browser to scan for PII leaks, missing approval gates, and auto-generate Zod guardrails.",
+      href: "/tools#trace-risk-auditor",
+      link: "Open Trace Risk Auditor",
     },
   ],
   approachEyebrow: "Why AIAS",

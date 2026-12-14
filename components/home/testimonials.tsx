@@ -111,6 +111,15 @@ export function Testimonials() {
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-5 border-t border-border/60 pt-4">
+                    <Link
+                      href="#blueprint-generator"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+                    >
+                      Scope a similar architecture
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </motion.div>

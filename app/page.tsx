@@ -357,21 +357,30 @@ export default function HomePage() {
           id="live-topology"
         >
           <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10 max-w-3xl">
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                Interactive Proof // Live Control Plane
-              </p>
-              <h2
-                id="topology-heading"
-                className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+            <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div className="max-w-3xl">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary">
+                  Interactive Proof // Live Control Plane
+                </p>
+                <h2
+                  id="topology-heading"
+                  className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+                >
+                  Stress-Test Our Deterministic Control Plane Live
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  Don’t take our word for it—step through the live state-machine
+                  topology below or inject a simulated fault to watch schema
+                  gates and policy checkpoints intercept risk in real time.
+                </p>
+              </div>
+              <Link
+                href="/tools#trace-risk-auditor"
+                className="inline-flex shrink-0 items-center gap-2 border-2 border-primary/50 bg-primary/10 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
-                Stress-Test Our Deterministic Control Plane Live
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Don’t take our word for it—step through the live state-machine
-                topology below or inject a simulated fault to watch schema gates
-                and policy checkpoints intercept risk in real time.
-              </p>
+                Audit Your Own JSON Trace
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
             <SystemTopologyVisualizer />
           </div>

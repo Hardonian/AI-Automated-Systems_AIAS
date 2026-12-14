@@ -12,6 +12,7 @@ import {
 } from "@/lib/seo/metadata";
 import { siteContent } from "@/src/content/site";
 import { ToolsDirectoryClient } from "@/components/tools/tools-directory-client";
+import { TraceRiskAuditor } from "@/components/tools/trace-risk-auditor";
 import { WorkspaceConsole } from "@/components/tools/workspace-console";
 
 const AdvancedEngineLab = dynamic(() =>
@@ -49,6 +50,11 @@ export default function ToolsHubPage() {
       />
 
       <PageSection>
+        {/* Flagship Local-First Payload / Trace Risk Auditor */}
+        <div className="mb-16">
+          <TraceRiskAuditor />
+        </div>
+
         {/* Interactive Client-side Directory with Category Filters, Search, and Live Tool Cards */}
         <ToolsDirectoryClient tools={tools} />
         <div className="mt-16">

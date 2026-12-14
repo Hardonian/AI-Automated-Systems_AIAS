@@ -30,59 +30,59 @@ type OfferTier = {
 
 const tiers: OfferTier[] = [
   {
-    title: "Sovereign Digital Assets",
+    title: "10-Day AI Rescue & Hardening Audit",
     outcome:
-      "Instant-access developer workflow packs, runtime Zod kits, and private inference runbooks.",
+      "Diagnose flaky or risky AI workflows already in production—before a silent failure or compliance gap hits the P&L.",
     scope: [
-      "ComfyUI 11-Workflow Production Pack ($29 one-time)",
-      "Deterministic Zod policy kits and schema guardrails",
-      "Full source code ownership with zero subscription lock-in",
+      "Deterministic control-plane & PII/liability risk map",
+      "Failure-mode red-team report on live prompts & tool calls",
+      "Prioritized build, stabilize, or kill plan with clear ownership",
     ],
     pricingRange:
-      "Starting at $29 one-time purchase with instant source delivery.",
-    ctaLabel: "Browse Digital Assets",
-    ctaHref: "/catalog",
-  },
-  {
-    title: "Audit & Architecture",
-    outcome:
-      "Diagnose control gaps, model risk, and delivery blockers before build spend.",
-    scope: [
-      "Deterministic governance baseline and risk map",
-      "AI stack + model mix failure analysis",
-      "Prioritized architecture plan and non-fit criteria",
-    ],
-    pricingRange:
-      "Typical range: $2,500-$7,500 for fixed 5-day sprints; $7,500-$20,000 for enterprise compliance.",
-    ctaLabel: "Book Diagnostic",
+      "Typical range: $7,500–$15,000 fixed scope (10 business days).",
+    ctaLabel: "Book Rescue Audit",
     ctaHref: "/book",
   },
   {
-    title: "Implementation",
+    title: "Deterministic Pilot Sprint",
     outcome:
-      "Implement control-plane architecture and orchestrated agents with measurable reliability targets.",
+      "Turn one high-friction workflow into a governed, production-ready automation with measurable operational ROI.",
     scope: [
-      "Control-plane workflow design and policy checkpoints",
-      "Agent orchestration with eval instrumentation",
-      "Runbooks, ownership transfer, and launch gates",
+      "Zod schema contracts, retry budgets & idempotency gates",
+      "Human-in-the-loop approval queues & exception routing",
+      "Baseline-to-production telemetry & operator runbooks",
     ],
     pricingRange:
-      "Typical range: $25,000-$120,000 depending on integrations, model routing, and rollout phases.",
+      "Typical range: $15,000–$35,000 depending on stack integration depth.",
+    ctaLabel: "Scope a Pilot Sprint",
+    ctaHref: "/contact",
+  },
+  {
+    title: "Control-Plane Implementation",
+    outcome:
+      "Deploy multi-workflow orchestration and private connectors with full source ownership and zero vendor lock-in.",
+    scope: [
+      "Custom orchestration fabric & ERP/CRM/Helpdesk connectors",
+      "Operator console, replayable audit logs & CI/CD eval suites",
+      "Full team handoff, security posture review & launch gates",
+    ],
+    pricingRange:
+      "Typical range: $35,000–$120,000 across phased enterprise rollouts.",
     ctaLabel: "Request Architecture Review",
     ctaHref: "/contact",
   },
   {
-    title: "Ongoing Governance",
+    title: "Continuous AI Assurance",
     outcome:
-      "Sustain reliability, cost control, and safety as AI systems evolve.",
+      "Sustain reliability, cost efficiency, and audit readiness as underlying foundation models and policies evolve.",
     scope: [
-      "Monthly evaluation integrity and incident review",
-      "Model + cost optimization across active workloads",
-      "Governance maturity progression with executive reporting",
+      "Monthly drift & regression evaluation across active workflows",
+      "Model-arbitrage optimization (small/private vs. frontier models)",
+      "Board-ready governance attestation & quarterly roadmap reviews",
     ],
     pricingRange:
-      "Typical range: $6,000-$35,000 monthly by operating footprint and oversight cadence.",
-    ctaLabel: "Download Governance Checklist",
+      "Typical range: $6,000–$25,000 monthly by operating footprint & SLA.",
+    ctaLabel: "Explore Assurance Posture",
     ctaHref: "/readiness-checklist",
   },
 ];
@@ -93,7 +93,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Engagement Models"
         title="Transparent Engagement Tiers & Investment Ranges"
-        description="Four engagement tiers with explicit outcomes: Sovereign Digital Assets, Audit Sprints, Full-Stack Implementation, and Ongoing Governance. Scoped by risk surface, integration depth, and operating criticality."
+        description="Four progressive reliability tiers—from a 10-Day AI Rescue Audit to Continuous AI Assurance. Scoped by operational risk surface, integration depth, and compliance criticality."
       />
 
       <PageSection>
@@ -124,6 +124,20 @@ export default function PricingPage() {
         </div>
 
         <PricingEngineSuite />
+
+        <div className="mt-10 border border-border bg-surface/60 p-5 text-sm text-muted-foreground flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            Looking for standalone reference blueprints, open-core guardrail
+            kits, or modular accelerators for an internal engineering team?
+          </p>
+          <Link
+            href="/catalog"
+            className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+          >
+            Browse Modules &amp; Blueprints
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       </PageSection>
 
       <PageSection background="muted" width="narrow">

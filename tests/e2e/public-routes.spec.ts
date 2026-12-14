@@ -10,7 +10,10 @@ const PUBLIC_ROUTES = [
   { path: "/", heading: /AI Systems That Ship/i },
   { path: "/services", heading: siteContent.servicesPage.hero.title },
   { path: "/process", heading: /From discovery to deployment/i },
-  { path: "/pricing", heading: /How money flows in AIAS engagements/i },
+  {
+    path: "/pricing",
+    heading: /Transparent Engagement Tiers & Investment Ranges/i,
+  },
   {
     path: "/contact",
     heading: /Turn one blocked workflow into a decision-ready next step/i,

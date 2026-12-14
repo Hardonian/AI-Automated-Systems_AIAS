@@ -23,18 +23,23 @@ beforeEach(() => {
   });
 });
 
-if (
-  typeof window !== "undefined" &&
-  typeof (window as any).Animation !== "undefined"
-) {
-  const originalCancel = (window as any).Animation.prototype.cancel;
-  (window as any).Animation.prototype.cancel = function (
-    this: any,
-    ...args: any[]
-  ) {
-    if (this.finished && typeof this.finished.catch === "function") {
-      this.finished.catch(() => {});
-    }
-    return originalCancel.apply(this, args);
-  };
+if (typeof Element !== "undefined") {
+  Element.prototype.animate = vi.fn().mockImplementation(() => ({
+    finished: Promise.resolve(),
+    cancel: vi.fn(),
+    finish: vi.fn(),
+    play: vi.fn(),
+    pause: vi.fn(),
+    reverse: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn().mockReturnValue(true),
+    onfinish: null,
+    oncancel: null,
+    currentTime: 0,
+    playbackRate: 1,
+    playState: "finished",
+    effect: null,
+    timeline: null,
+  }));
 }

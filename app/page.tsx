@@ -30,6 +30,18 @@ const InstantRoiSizer = dynamic(() =>
   ),
 );
 
+const InstantArchitectureBrief = dynamic(() =>
+  import("@/components/home/instant-architecture-brief").then(
+    (module) => module.InstantArchitectureBrief,
+  ),
+);
+
+const SystemTopologyVisualizer = dynamic(() =>
+  import("@/components/visual/SystemTopologyVisualizer").then(
+    (module) => module.SystemTopologyVisualizer,
+  ),
+);
+
 const Testimonials = dynamic(() =>
   import("@/components/home/testimonials").then(
     (module) => module.Testimonials,
@@ -336,8 +348,38 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* LIVE INTERACTIVE CONTROL-PLANE TOPOLOGY */}
+        <section
+          aria-labelledby="topology-heading"
+          className="border-b border-border bg-surface/40 py-20 md:py-24"
+          id="live-topology"
+        >
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-10 max-w-3xl">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary">
+                Interactive Proof // Live Control Plane
+              </p>
+              <h2
+                id="topology-heading"
+                className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+              >
+                Stress-Test Our Deterministic Control Plane Live
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Don’t take our word for it—step through the live state-machine
+                topology below or inject a simulated fault to watch schema gates
+                and policy checkpoints intercept risk in real time.
+              </p>
+            </div>
+            <SystemTopologyVisualizer />
+          </div>
+        </section>
+
         {/* THREE-PRONGED ENGAGEMENT MODEL */}
         <ThreeProngedSection />
+
+        {/* INSTANT ARCHITECTURE BRIEF GENERATOR */}
+        <InstantArchitectureBrief />
 
         {/* OUTCOMES & DELIVERABLES */}
         <OutcomesSection />

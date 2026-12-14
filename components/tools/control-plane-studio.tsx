@@ -522,6 +522,13 @@ export function ControlPlaneStudio() {
       {/* TAB 1: EXECUTION FIREWALL */}
       {activeTab === "firewall" && (
         <div className="border-2 border-border bg-card p-6 shadow-card md:p-8">
+          <div className="mb-5 border-l-4 border-primary bg-primary/5 px-4 py-3 text-sm text-foreground">
+            <strong className="font-mono text-xs uppercase tracking-wider text-primary">
+              Plain English — The Digital Bouncer:{" "}
+            </strong>
+            Checks every AI action against strict dollar limits, privacy rules,
+            and fraud filters before money moves or customer emails go out.
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
@@ -764,6 +771,14 @@ export function ControlPlaneStudio() {
       {/* TAB 2: FLIGHT RECORDER & TIME-TRAVEL REPLAY */}
       {activeTab === "replay" && (
         <div className="border-2 border-border bg-card p-6 shadow-card md:p-8">
+          <div className="mb-5 border-l-4 border-primary bg-primary/5 px-4 py-3 text-sm text-foreground">
+            <strong className="font-mono text-xs uppercase tracking-wider text-primary">
+              Plain English — The Airplane Black Box:{" "}
+            </strong>
+            Records every past AI decision in tamper-proof order so you can
+            rewind past mistakes and prove a new safety rule stops them before
+            going live.
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
@@ -954,6 +969,14 @@ export function ControlPlaneStudio() {
       {/* TAB 3: SOVEREIGN MODEL ARBITRAGE */}
       {activeTab === "arbitrage" && (
         <div className="border-2 border-border bg-card p-6 shadow-card md:p-8">
+          <div className="mb-5 border-l-4 border-primary bg-primary/5 px-4 py-3 text-sm text-foreground">
+            <strong className="font-mono text-xs uppercase tracking-wider text-primary">
+              Plain English — The Smart Utility Meter:{" "}
+            </strong>
+            Stops you from paying luxury, first-class AI prices for routine
+            everyday tasks—automatically routing simple work to private models
+            10× cheaper once accuracy is proven.
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
@@ -1180,6 +1203,14 @@ export function ControlPlaneStudio() {
       {/* TAB 4: B2B AGENT CLEARINGHOUSE */}
       {activeTab === "clearinghouse" && (
         <div className="border-2 border-border bg-card p-6 shadow-card md:p-8">
+          <div className="mb-5 border-l-4 border-primary bg-primary/5 px-4 py-3 text-sm text-foreground">
+            <strong className="font-mono text-xs uppercase tracking-wider text-primary">
+              Plain English — The Automated Bookkeeper:{" "}
+            </strong>
+            Never pay a supplier invoice that doesn’t match your approved
+            purchase order—automatically holding unexpected price jumps or
+            missing delivery proof for your finance team.
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
@@ -1361,6 +1392,14 @@ export function ControlPlaneStudio() {
       {/* TAB 5: WARRANTED ASSURANCE & BOARD DOSSIER */}
       {activeTab === "assurance" && (
         <div className="border-2 border-border bg-card p-6 shadow-card md:p-8">
+          <div className="mb-5 border-l-4 border-primary bg-primary/5 px-4 py-3 text-sm text-foreground">
+            <strong className="font-mono text-xs uppercase tracking-wider text-primary">
+              Plain English — The Board &amp; Insurance Binder:{" "}
+            </strong>
+            Instant, plain-English proof for your board, legal counsel,
+            enterprise clients, and cyber insurer that your automated workflows
+            have strict limits and oversight.
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">

@@ -1,14 +1,10 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
+import { DualFluencyHero } from "@/components/home/dual-fluency-hero";
+import { ExecutiveExperience } from "@/components/home/executive-experience";
 import {
   FAQSchema,
   OrganizationSchema,
@@ -59,206 +55,20 @@ export default function HomePage() {
       />
 
       <div className="relative bg-background text-foreground">
-        {/* 01 // HERO */}
-        <section
-          className="relative overflow-hidden border-b border-border research-field"
-          aria-labelledby="hero-title"
-        >
-          <div className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8 lg:py-28">
-            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-              {/* Left: Value Proposition & CTAs */}
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                  <span className="h-2 w-2 bg-primary" aria-hidden="true" />
-                  {homeExperience.eyebrow}
-                </div>
+        {/* 01 // DUAL-FLUENCY HERO (Executive Plain English <-> Technical View) */}
+        <DualFluencyHero
+          tagline={siteContent.brand.tagline}
+          primaryCtaLabel={siteContent.positioning.primaryCTA.label}
+          primaryCtaHref={getPrimaryCtaHref()}
+        />
 
-                <h1
-                  id="hero-title"
-                  className="mt-6 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl lg:leading-[1.08]"
-                >
-                  {siteContent.brand.tagline}
-                </h1>
+        {/* 02 // VISUAL EXECUTIVE PROOF (Without vs With AIAS, 3-Gear Dial, Cost Iceberg, Day-10 Desk) */}
+        <ExecutiveExperience />
 
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-                  {homeExperience.intro}
-                </p>
-
-                <div
-                  className="mt-8 flex flex-wrap items-center gap-4"
-                  data-testid="hero-cta-group"
-                >
-                  <Button
-                    asChild
-                    size="lg"
-                    className="rounded-none border-2 border-primary bg-primary px-7 py-6 font-mono text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-card transition-all hover:-translate-y-0.5 hover:bg-primary-hover"
-                  >
-                    <Link href={getPrimaryCtaHref()}>
-                      {siteContent.positioning.primaryCTA.label}
-                      <ArrowUpRight
-                        className="ml-2 h-4 w-4"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </Button>
-
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="rounded-none border-2 border-border bg-card px-7 py-6 font-mono text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-all hover:border-primary hover:text-primary"
-                  >
-                    <Link href="/gatekeeper">
-                      Launch Gatekeeper Studio
-                      <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </Button>
-                </div>
-
-                {/* Proof / Trust Strip */}
-                <div className="mt-10 grid grid-cols-2 gap-4 border-t border-border/80 pt-6 sm:grid-cols-4">
-                  {homeExperience.proofStrip.map((item) => (
-                    <div key={item.label} className="space-y-1">
-                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                        {item.label}
-                      </p>
-                      <p className="text-xs font-medium leading-snug text-foreground sm:text-sm">
-                        {item.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right: Architectural Control Loop Card */}
-              <div className="lg:col-span-5">
-                <div
-                  className="research-panel relative border-2 border-border p-6 sm:p-8"
-                  aria-label="A workflow from baseline mapping to human-governed execution"
-                >
-                  <div className="flex items-center justify-between border-b border-border pb-4 font-mono text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                    <span className="flex items-center gap-2 text-foreground">
-                      <ShieldCheck
-                        className="h-4 w-4 text-primary"
-                        aria-hidden="true"
-                      />
-                      AIAS / CONTROL LOOP
-                    </span>
-                    <span className="text-primary">01 — 04</span>
-                  </div>
-
-                  <div className="my-6 flex items-center justify-between gap-4 border border-border bg-background/70 p-4">
-                    <div>
-                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
-                        {homeExperience.diagramLabel}
-                      </p>
-                      <p className="mt-1 text-sm font-semibold text-foreground">
-                        Deterministic routing + Human oversight
-                      </p>
-                    </div>
-                    <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center border-2 border-primary bg-primary/10 font-mono text-center">
-                      <span className="text-sm font-black leading-none text-primary">
-                        AI
-                      </span>
-                      <span className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-foreground">
-                        + HUMAN
-                      </span>
-                    </div>
-                  </div>
-
-                  <ol className="space-y-3">
-                    {homeExperience.diagramSteps.map((step, index) => (
-                      <li
-                        key={step}
-                        className="flex items-center gap-3 border border-border/80 bg-background/60 px-4 py-3 text-sm font-medium text-foreground"
-                      >
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-primary/40 bg-primary/10 font-mono text-xs font-bold text-primary">
-                          0{index + 1}
-                        </span>
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ol>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
-                    <span>Try the live firewall runtime</span>
-                    <Link
-                      href="/gatekeeper"
-                      className="inline-flex items-center gap-1 font-mono font-bold uppercase tracking-wider text-primary hover:underline"
-                    >
-                      Open Studio
-                      <ArrowDownRight
-                        className="h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 02 // THREE CLEAR STARTING POINTS */}
-        <section
-          className="border-b border-border bg-surface/50 py-16 md:py-24"
-          id="start"
-          aria-labelledby="paths-title"
-        >
-          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                {homeExperience.pathsEyebrow}
-              </p>
-              <h2
-                id="paths-title"
-                className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
-              >
-                {homeExperience.pathsTitle}
-              </h2>
-            </div>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {homeExperience.paths.map((path) => (
-                <Link
-                  key={path.number}
-                  href={path.href}
-                  className="group flex flex-col justify-between border-2 border-border bg-card p-7 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-primary"
-                >
-                  <div>
-                    <div className="flex items-center justify-between font-mono text-xs font-bold text-muted-foreground">
-                      <span className="border border-primary/40 bg-primary/10 px-2.5 py-1 text-primary">
-                        {path.number}
-                      </span>
-                      <ArrowUpRight
-                        className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <h3 className="mt-6 text-xl font-bold text-foreground transition-colors group-hover:text-primary">
-                      {path.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      {path.description}
-                    </p>
-                  </div>
-
-                  <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary">
-                    {path.link}
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 03 // WHY AIAS + ARCHITECTURE SCHEMA */}
+        {/* 03 // ARCHITECTURE OVERVIEW & WORKFLOW SCHEMA */}
         <section
           className="border-b border-border bg-background py-16 md:py-24"
+          id="start"
           aria-labelledby="approach-title"
         >
           <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -330,10 +140,7 @@ export default function HomePage() {
                   <div className="mt-3 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                     <span>ARCHITECTURE SCHEMA</span>
                     <span className="flex items-center gap-1 text-primary">
-                      <CheckCircle2
-                        className="h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
+                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                       END-TO-END GOVERNANCE
                     </span>
                   </div>
@@ -374,10 +181,7 @@ export default function HomePage() {
                   >
                     <Link href={getPrimaryCtaHref()}>
                       {siteContent.positioning.primaryCTA.label}
-                      <ArrowUpRight
-                        className="ml-2 h-4 w-4"
-                        aria-hidden="true"
-                      />
+                      <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />
                     </Link>
                   </Button>
                   <Button
@@ -386,8 +190,8 @@ export default function HomePage() {
                     variant="outline"
                     className="rounded-none border-2 border-border px-7 py-6 font-mono text-xs font-bold uppercase tracking-[0.14em] hover:border-primary hover:text-primary"
                   >
-                    <Link href="/gatekeeper">
-                      Open Gatekeeper Studio
+                    <Link href="/pricing">
+                      See 10-Day Audit Pricing
                       <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                     </Link>
                   </Button>

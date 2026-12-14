@@ -10,9 +10,9 @@ describe("DualFluencyHero", () => {
     const user = userEvent.setup();
     render(
       <DualFluencyHero
-        tagline="AI Systems That Ship — And Stay Running"
-        primaryCtaLabel="Book a Diagnostic"
         primaryCtaHref="/book"
+        primaryCtaLabel="Book a Diagnostic"
+        tagline="AI Systems That Ship — And Stay Running"
       />,
     );
 
@@ -20,15 +20,11 @@ describe("DualFluencyHero", () => {
       screen.getByText(/AI That Saves Payroll Without Risking Your Business/i),
     ).toBeInTheDocument();
 
-    await user.click(
-      screen.getByRole("tab", { name: /Technical View/i }),
-    );
+    await user.click(screen.getByRole("tab", { name: /Technical View/i }));
     expect(
       screen.getByText(/Deterministic AI Systems Consultancy/i),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Ingress Zod schema check/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Ingress Zod schema check/i)).toBeInTheDocument();
   });
 });
 
@@ -46,9 +42,7 @@ describe("ExecutiveExperience", () => {
     expect(screen.getByText("-$9,150 OVERPAID")).toBeInTheDocument();
     expect(screen.getByText("$9,150 PROTECTED")).toBeInTheDocument();
 
-    await user.click(
-      screen.getByRole("tab", { name: /Protected Autopilot/i }),
-    );
+    await user.click(screen.getByRole("tab", { name: /Protected Autopilot/i }));
     expect(screen.getByText(/Automated Busywork \(85%\)/i)).toBeInTheDocument();
   });
 });

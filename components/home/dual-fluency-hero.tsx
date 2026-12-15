@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowDownRight,
@@ -18,7 +18,8 @@ import { Button } from "@/components/ui/button";
 export type FluencyMode = "executive" | "technical";
 
 interface DualFluencyHeroProps {
-  tagline: string;
+  tagline?: string;
+  heading?: ReactNode;
   primaryCtaLabel: string;
   primaryCtaHref: string;
 }
@@ -98,6 +99,7 @@ const HERO_COPY: Record<
 
 export function DualFluencyHero({
   tagline,
+  heading,
   primaryCtaLabel,
   primaryCtaHref,
 }: DualFluencyHeroProps) {
@@ -211,12 +213,14 @@ export function DualFluencyHero({
               {copy.eyebrow}
             </div>
 
-            <h1
-              id="hero-title"
-              className="mt-6 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl lg:leading-[1.08]"
-            >
-              {tagline}
-            </h1>
+            {heading ?? (
+              <h1
+                id="hero-title"
+                className="mt-6 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl lg:leading-[1.08]"
+              >
+                {tagline}
+              </h1>
+            )}
 
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
               {copy.intro}

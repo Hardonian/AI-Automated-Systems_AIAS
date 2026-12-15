@@ -53,7 +53,14 @@ export default function HomePage() {
       <div className="relative bg-background text-foreground">
         {/* 01 // DUAL-FLUENCY HERO (Desire + Calm Safety, 1-Click Technical Spec Mode) */}
         <DualFluencyHero
-          tagline={siteContent.brand.tagline}
+          heading={
+            <h1
+              id="hero-title"
+              className="mt-6 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl lg:leading-[1.08]"
+            >
+              {siteContent.brand.tagline}
+            </h1>
+          }
           primaryCtaLabel={siteContent.positioning.primaryCTA.label}
           primaryCtaHref={getPrimaryCtaHref()}
         />

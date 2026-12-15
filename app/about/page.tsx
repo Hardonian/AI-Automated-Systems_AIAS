@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MapPin, ShieldCheck, Users, ArrowRight } from "lucide-react";
 
 import { generateMetadata as generateSEOMetadata } from "@/lib/seo/metadata";
+import { PrincipalTrustBand } from "@/components/home/principal-trust-band";
 import {
   PageCta,
   PageHero,
@@ -26,6 +27,8 @@ export default function AboutPage() {
         title="A consultancy focused on reliable automation outcomes"
         description="AIAS partners with operations and product teams to map critical workflows, ship deterministic automation, and transfer capability into internal teams."
       />
+
+      <PrincipalTrustBand />
 
       <PageSection>
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">

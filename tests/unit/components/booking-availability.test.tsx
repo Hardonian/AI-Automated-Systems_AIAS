@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest";
 import { InteractiveScheduler } from "@/components/content/interactive-scheduler";
 
 describe("booking availability", () => {
-  it("does not present unverified slots or a local confirmation as a booking", () => {
+  it("routes directly to Calendly and verified email links without fabricating local calendar slots", () => {
     render(<InteractiveScheduler />);
     expect(
-      screen.getByText(/online booking is currently unavailable/i),
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: /open calendly availability/i }),
+    ).toHaveAttribute("href", "https://calendly.com/scottrmhardie");
     expect(
-      screen.getByRole("link", { name: /email.*inquiries/i }),
+      screen.getByRole("link", { name: /email inquiries/i }),
     ).toHaveAttribute("href", "mailto:inquiries@aiautomatedsystems.ca");
     expect(screen.queryByRole("form")).not.toBeInTheDocument();
     expect(

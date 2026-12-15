@@ -53,9 +53,9 @@ export default function BookPage() {
       </div>
 
       <PageHero
-        eyebrow="Direct Architecture Booking"
-        title="Schedule Your AI Systems Strategy Session"
-        description="Request a conversation about your workflow bottlenecks, automation feasibility, and system architecture. Online booking is currently unavailable."
+        eyebrow="Direct Principal Access"
+        title="Book a 20-Minute Working Session or Async Teardown"
+        description="Pick a live slot directly with Scott Hardie on Calendly, or email a 2-sentence description of your operational bottleneck for a candid written breakdown within 1 business day."
       />
 
       {/* Main Interactive Scheduler */}

@@ -138,6 +138,18 @@ export interface SiteConfig {
     email: string;
     responseTime: string;
   };
+  principal: {
+    name: string;
+    initials: string;
+    role: string;
+    location: string;
+    directEmail: string;
+    linkedinHref: string;
+    githubHref: string;
+    bookingHref: string;
+    summary: string;
+    commitments: Array<{ label: string; detail: string }>;
+  };
   triadPillars: TriadPillar[];
   quickTools: QuickToolItem[];
   consultancyTracks: ConsultancyTrack[];
@@ -485,6 +497,35 @@ const rawSiteContent: SiteConfig = {
   contact: {
     email: "inquiries@aiautomatedsystems.ca",
     responseTime: "Replies within 1 business day.",
+  },
+  principal: {
+    name: "Scott Hardie",
+    initials: "SH",
+    role: "Principal Systems Architect & Founder",
+    location: "Toronto, Canada",
+    directEmail: "scottrmhardie@gmail.com",
+    linkedinHref: "https://www.linkedin.com/in/scottrmhardie",
+    githubHref: "https://github.com/Hardonian",
+    bookingHref: "https://calendly.com/scottrmhardie",
+    summary:
+      "Applied AI and platform solutions architect based in Toronto. Every AIAS audit, architecture blueprint, and production build is scoped and led directly by the principal—never handed off to junior account managers or outsourced delivery pods.",
+    commitments: [
+      {
+        label: "Direct Accountability",
+        detail:
+          "The architect you speak with on day one builds and signs off on your system.",
+      },
+      {
+        label: "Plain-English Cadence",
+        detail:
+          "Clear weekly checkpoints framed around time saved, risk reduced, and payback.",
+      },
+      {
+        label: "Clean Handoff",
+        detail:
+          "Full code, runbooks, and safety controls belong 100% to your internal team.",
+      },
+    ],
   },
   triadPillars: [
     {

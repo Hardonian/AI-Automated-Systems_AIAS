@@ -17,7 +17,7 @@ describe("DualFluencyHero", () => {
     );
 
     expect(
-      screen.getByText(/AI That Saves Payroll Without Risking Your Business/i),
+      screen.getByText(/Principal-Led AI Automation • Toronto, Canada/i),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("tab", { name: /Technical View/i }));

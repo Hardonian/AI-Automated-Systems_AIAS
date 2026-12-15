@@ -42,21 +42,22 @@ const HERO_COPY: Record<
   }
 > = {
   executive: {
-    eyebrow: "AI That Saves Payroll Without Risking Your Business",
+    eyebrow: "Principal-Led AI Automation • Toronto, Canada",
     intro:
-      "We turn unreliable AI experiments into safe, day-to-day operations—with hard dollar limits, manager approval checkpoints, and clear proof of payback before you scale.",
-    secondaryCtaLabel: "See How It Stops Mistakes",
-    secondaryCtaHref: "#executive-proof",
+      "Reclaim 20+ hours a week from manual invoicing, email triage, and support busywork—with hard spending limits, manager sign-off, and full ownership built in from day one.",
+    secondaryCtaLabel: "Get a Free 3-Min Teardown",
+    secondaryCtaHref: "#teardown-request",
     proofStrip: [
+      { label: "Time Reclaimed", value: "Cut 4-day bottlenecks to minutes" },
       { label: "Dollar Limits", value: "Hard caps on every AI action" },
       { label: "Manager Sign-Off", value: "Big decisions pause for you" },
-      { label: "Black-Box Trail", value: "Tamper-proof audit record" },
       { label: "Zero Lock-In", value: "You own 100% of what we build" },
     ],
     cardHeader: "HOW EVERY AI DECISION STAYS SAFE",
     cardSubheader: "4-STEP SAFETY NET",
     cardBadgeTitle: "Your Team Stays in Charge",
-    cardBadgeSubtitle: "AI handles the 90% busywork; humans own high-stakes calls",
+    cardBadgeSubtitle:
+      "AI handles the 90% busywork; humans own high-stakes calls",
     steps: [
       "Map the real daily bottleneck & dollar risk",
       "Lock in strict spending & privacy guardrails",
@@ -183,7 +184,10 @@ export function DualFluencyHero({
           >
             {sharedCto ? (
               <>
-                <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                <Check
+                  className="h-3.5 w-3.5 text-success"
+                  aria-hidden="true"
+                />
                 {mode === "executive"
                   ? "Technical Link Copied for CTO"
                   : "Executive Link Copied for Leadership"}

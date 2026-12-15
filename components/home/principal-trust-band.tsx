@@ -1,9 +1,9 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Briefcase,
   Calendar,
-  Github,
-  Linkedin,
+  Code2,
   Mail,
   MapPin,
   ShieldCheck,
@@ -73,7 +73,7 @@ export function PrincipalTrustBand() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 border border-border bg-background px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
                 >
-                  <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
                   LinkedIn
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
@@ -83,7 +83,7 @@ export function PrincipalTrustBand() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 border border-border bg-background px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
                 >
-                  <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
                   GitHub
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>

@@ -5,6 +5,8 @@ import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
 import { DualFluencyHero } from "@/components/home/dual-fluency-hero";
 import { ExecutiveExperience } from "@/components/home/executive-experience";
+import { PrincipalTrustBand } from "@/components/home/principal-trust-band";
+import { QuickTeardownCta } from "@/components/home/quick-teardown-cta";
 import {
   FAQSchema,
   OrganizationSchema,
@@ -18,12 +20,6 @@ import {
   homeExperience,
   siteContent,
 } from "@/src/content/site";
-
-const InstantArchitectureBrief = dynamic(() =>
-  import("@/components/home/instant-architecture-brief").then(
-    (module) => module.InstantArchitectureBrief,
-  ),
-);
 
 const Testimonials = dynamic(() =>
   import("@/components/home/testimonials").then(
@@ -55,7 +51,7 @@ export default function HomePage() {
       />
 
       <div className="relative bg-background text-foreground">
-        {/* 01 // DUAL-FLUENCY HERO (Executive Plain English <-> Technical View) */}
+        {/* 01 // DUAL-FLUENCY HERO (Desire + Calm Safety, 1-Click Technical Spec Mode) */}
         <DualFluencyHero
           tagline={siteContent.brand.tagline}
           primaryCtaLabel={siteContent.positioning.primaryCTA.label}
@@ -65,9 +61,15 @@ export default function HomePage() {
         {/* 02 // VISUAL EXECUTIVE PROOF (Without vs With AIAS, 3-Gear Dial, Cost Iceberg, Day-10 Desk) */}
         <ExecutiveExperience />
 
-        {/* 03 // ARCHITECTURE OVERVIEW & WORKFLOW SCHEMA */}
+        {/* 03 // PRINCIPAL-LED HUMAN ACCOUNTABILITY (Scott Hardie, SH Monogram, Direct Links) */}
+        <PrincipalTrustBand />
+
+        {/* 04 // FRICTIONLESS 1-SENTENCE FREE WORKFLOW TEARDOWN */}
+        <QuickTeardownCta />
+
+        {/* 05 // HOW IT FITS TOGETHER (Architecture Schema + Principles) */}
         <section
-          className="border-b border-border bg-background py-16 md:py-24"
+          className="border-b border-border bg-background py-16 md:py-20"
           id="start"
           aria-labelledby="approach-title"
         >
@@ -113,14 +115,14 @@ export default function HomePage() {
                     href="/gatekeeper"
                     className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary hover:underline"
                   >
-                    Test the 5-module Gatekeeper Studio
+                    Explore the live Gatekeeper Studio
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
-                    href="/how-it-works"
+                    href="/tools"
                     className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:underline"
                   >
-                    Read how we work
+                    Browse Self-Serve Blueprint &amp; Audit Tools
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -140,7 +142,10 @@ export default function HomePage() {
                   <div className="mt-3 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                     <span>ARCHITECTURE SCHEMA</span>
                     <span className="flex items-center gap-1 text-primary">
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <CheckCircle2
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
                       END-TO-END GOVERNANCE
                     </span>
                   </div>
@@ -150,14 +155,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 04 // INTERACTIVE 30-SECOND BLUEPRINT GENERATOR */}
-        <InstantArchitectureBrief />
-
-        {/* 05 // VERIFIED CLIENT ENGAGEMENTS */}
+        {/* 06 // VERIFIED ENGAGEMENTS */}
         <Testimonials />
 
-        {/* 06 // FINAL CONVERSION CTA */}
-        <section className="bg-surface/60 py-16 md:py-24">
+        {/* 07 // CALM FINAL CONVERSION CTA */}
+        <section className="bg-surface/60 py-16 md:py-20">
           <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="border-2 border-border bg-card p-8 shadow-card md:p-12">
               <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
@@ -181,7 +183,10 @@ export default function HomePage() {
                   >
                     <Link href={getPrimaryCtaHref()}>
                       {siteContent.positioning.primaryCTA.label}
-                      <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="ml-2 h-4 w-4"
+                        aria-hidden="true"
+                      />
                     </Link>
                   </Button>
                   <Button

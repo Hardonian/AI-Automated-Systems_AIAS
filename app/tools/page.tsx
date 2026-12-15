@@ -11,6 +11,7 @@ import {
   SITE_URL,
 } from "@/lib/seo/metadata";
 import { siteContent } from "@/src/content/site";
+import { InstantArchitectureBrief } from "@/components/home/instant-architecture-brief";
 import { ToolsDirectoryClient } from "@/components/tools/tools-directory-client";
 import { TraceRiskAuditor } from "@/components/tools/trace-risk-auditor";
 import { WorkspaceConsole } from "@/components/tools/workspace-console";
@@ -53,6 +54,11 @@ export default function ToolsHubPage() {
         {/* Flagship Local-First Payload / Trace Risk Auditor */}
         <div className="mb-16">
           <TraceRiskAuditor />
+        </div>
+
+        {/* 30-Second Interactive Workflow Blueprint Generator */}
+        <div className="mb-16">
+          <InstantArchitectureBrief />
         </div>
 
         {/* Interactive Client-side Directory with Category Filters, Search, and Live Tool Cards */}
